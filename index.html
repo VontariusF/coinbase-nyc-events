@@ -213,21 +213,27 @@
     background: rgba(0,82,255,.1);
   }
   .person .avatar {
-    width: 30px; height: 30px; border-radius: 50%;
+    position: relative; overflow: hidden;
+    width: 38px; height: 38px; border-radius: 50%;
     display: grid; place-items: center;
-    font-size: 11px; font-weight: 800; color: #fff;
+    font-size: 12px; font-weight: 800; color: #fff;
     background: linear-gradient(135deg, var(--cb-blue), #6a5cff);
-    flex: 0 0 30px;
+    flex: 0 0 38px;
+  }
+  .person .avatar img {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; border-radius: 50%;
   }
   .person .who { line-height: 1.3; }
   .person .name { font-size: 13px; font-weight: 700; display: block; }
   .person .role { font-size: 11.5px; color: var(--text-dim); display: block; }
-  .person .x {
+  .person .x, .person .web {
     font-size: 11px; font-weight: 700; color: var(--cb-blue);
-    text-decoration: none; margin-left: 4px; cursor: pointer;
+    text-decoration: none; margin-left: 6px; cursor: pointer;
     opacity: .85; transition: opacity .2s;
   }
-  .person .x:hover { opacity: 1; text-decoration: underline; }
+  .person .web { color: #8db4ff; font-weight: 600; }
+  .person .x:hover, .person .web:hover { opacity: 1; text-decoration: underline; }
 
   /* ---------- footer ---------- */
   footer {
@@ -262,7 +268,7 @@
     <div class="stats">
       <div class="stat"><div class="num" data-count="10">0</div><div class="lbl">Upcoming</div></div>
       <div class="stat"><div class="num" data-count="4">0</div><div class="lbl">Predict week</div></div>
-      <div class="stat"><div class="num" data-count="19">0</div><div class="lbl">Key people</div></div>
+      <div class="stat"><div class="num" data-count="20">0</div><div class="lbl">Key people</div></div>
     </div>
   </header>
 
@@ -286,8 +292,8 @@
       <div class="tags"><span class="tag coinbase">Base ecosystem</span><span class="tag">Tokenized finance</span><span class="tag red">Past event</span></div>
       <div class="people">
         <div class="people-label">Connect with</div>
-        <span class="person"><span class="avatar">RM</span><span class="who"><span class="name">Ryan MacDowell</span><span class="role">Events Lead, Base — hosts these forums</span></span><span class="x">@therymac</span></span>
-        <span class="person"><span class="avatar">TR</span><span class="who"><span class="name">Tribeca team</span><span class="role">The 24/7 global exchange on Base — co-host</span></span><span class="x">@tribeca_xyz</span></span>
+        <span class="person"><span class="avatar">RM<img src="https://images.lumacdn.com/avatars/hh/7cfcc356-13fa-4685-8e95-1ade897c99dc.jpg" alt="" loading="lazy" onerror="this.remove()"></span><span class="who"><span class="name">Ryan MacDowell</span><span class="role">Events Lead, Base — hosts these forums</span></span><span class="x" data-url="https://x.com/therymac">@therymac</span><span class="web" data-url="https://base.org">base.org</span></span>
+        <span class="person"><span class="avatar">TR<img src="https://images.lumacdn.com/uploads/so/02ad7e62-a4f9-4d0e-831c-fe30646d5a79.png" alt="" loading="lazy" onerror="this.remove()"></span><span class="who"><span class="name">Tribeca team</span><span class="role">The 24/7 global exchange on Base — co-host</span></span><span class="x" data-url="https://x.com/tribeca_xyz">@tribeca_xyz</span><span class="web" data-url="https://www.tribeca.xyz">tribeca.xyz</span></span>
       </div>
     </div>
   </div>
@@ -301,7 +307,7 @@
       <div class="tags"><span class="tag gold">Approval required</span><span class="tag">Prediction markets</span><span class="tag">Predict week</span></div>
       <div class="people">
         <div class="people-label">Connect with</div>
-        <span class="person"><span class="avatar">AI</span><span class="who"><span class="name">Arsenii Iatskar</span><span class="role">Founder, Gondor — he wrote the invite</span></span><span class="x">@iatskar</span></span>
+        <span class="person"><span class="avatar">AI<img src="https://unavatar.io/twitter/iatskar" alt="" loading="lazy" onerror="this.remove()"></span><span class="who"><span class="name">Arsenii Iatskar</span><span class="role">Founder, Gondor — he wrote the invite</span></span><span class="x" data-url="https://x.com/iatskar">@iatskar</span></span>
       </div>
     </div>
   </a>
@@ -318,8 +324,8 @@
       <div class="tags"><span class="tag red">Waitlist</span><span class="tag">Holiday party</span><span class="tag">Predict week</span></div>
       <div class="people">
         <div class="people-label">Connect with</div>
-        <span class="person"><span class="avatar">JL</span><span class="who"><span class="name">Julie Lamb</span><span class="role">Host — super connector, founder, investor</span></span><span class="x">@How2WithJulieSu</span></span>
-        <span class="person"><span class="avatar">JC</span><span class="who"><span class="name">Joseph Cox</span><span class="role">Host — crypto quant investment manager</span></span></span>
+        <span class="person"><span class="avatar">JL<img src="https://images.lumacdn.com/avatars/wv/668b949c-09d5-4e4a-8102-cf4c360ad0d9.jpg" alt="" loading="lazy" onerror="this.remove()"></span><span class="who"><span class="name">Julie Lamb</span><span class="role">Host — super connector, founder, investor</span></span><span class="x" data-url="https://x.com/How2WithJulieSu">@How2WithJulieSu</span><span class="web" data-url="https://nft-vip.io">nft-vip.io</span></span>
+        <span class="person"><span class="avatar">JC</span><span class="who"><span class="name">Joseph Cox</span><span class="role">Host — crypto quant investment manager</span></span><span class="web" data-url="https://www.valmar.io">valmar.io</span></span>
       </div>
     </div>
   </a>
@@ -333,8 +339,9 @@
       <div class="tags"><span class="tag green">Popular</span><span class="tag">Mixer</span><span class="tag">Predict week</span></div>
       <div class="people">
         <div class="people-label">Connect with</div>
-        <span class="person"><span class="avatar">AD</span><span class="who"><span class="name">Abi Dharshan</span><span class="role">Zerion (Series B) · Social Graph Ventures</span></span><span class="x">@abishek</span></span>
-        <span class="person"><span class="avatar">SY</span><span class="who"><span class="name">Sia Yu</span><span class="role">Head of Ops, Webot — Rill Wallet, Tenon Infra</span></span><span class="x">@sia_webot</span></span>
+        <span class="person"><span class="avatar">AD<img src="https://cdn.lu.ma/avatars/nf/4184228a-28e1-45ff-b297-01ce6b9913ed" alt="" loading="lazy" onerror="this.remove()"></span><span class="who"><span class="name">Abi Dharshan</span><span class="role">Zerion (Series B) · Social Graph Ventures · NYC</span></span><span class="x" data-url="https://x.com/abishek">@abishek</span><span class="web" data-url="https://warpcast.com/abi">warpcast</span></span>
+        <span class="person"><span class="avatar">SY<img src="https://images.lumacdn.com/uploads/ql/8a2ac3cf-2a5d-476c-aa95-c22ec93d260e.jpg" alt="" loading="lazy" onerror="this.remove()"></span><span class="who"><span class="name">Sia Yu</span><span class="role">Head of Ops, Webot — Rill Wallet, Tenon Infra</span></span><span class="x" data-url="https://x.com/sia_webot">@sia_webot</span></span>
+        <span class="person"><span class="avatar">RB<img src="https://images.lumacdn.com/uploads/vy/bbb415f1-4be1-4d9d-9297-bdc1632e6d5b.jpg" alt="" loading="lazy" onerror="this.remove()"></span><span class="who"><span class="name">Ryan Babikian</span><span class="role">Founder, venturespace.nyc — the venue</span></span><span class="x" data-url="https://x.com/venture_space">@venture_space</span><span class="web" data-url="https://www.venturespace.nyc">venturespace.nyc</span></span>
       </div>
     </div>
   </a>
@@ -348,8 +355,8 @@
       <div class="tags"><span class="tag green">208+ going</span><span class="tag">Party</span><span class="tag">Predict week</span></div>
       <div class="people">
         <div class="people-label">Connect with</div>
-        <span class="person"><span class="avatar">JK</span><span class="who"><span class="name">James Knurbein</span><span class="role">Co-founder &amp; CEO, Verity Research</span></span></span>
-        <span class="person"><span class="avatar">JC</span><span class="who"><span class="name">Jacob Chang</span><span class="role">Software engineer, DRW Trading</span></span><span class="x">@jce83014101</span></span>
+        <span class="person"><span class="avatar">JK<img src="https://images.lumacdn.com/uploads/rf/a1b8ab7c-a921-4968-a3e1-d21737229b72.png" alt="" loading="lazy" onerror="this.remove()"></span><span class="who"><span class="name">James Knurbein</span><span class="role">Co-founder &amp; CEO, Verity Research</span></span><span class="web" data-url="https://veritylabs.io">veritylabs.io</span></span>
+        <span class="person"><span class="avatar">JC<img src="https://images.lumacdn.com/uploads/ht/0848eb71-a7d0-412d-ac54-73de9cdf4f36.jpg" alt="" loading="lazy" onerror="this.remove()"></span><span class="who"><span class="name">Jacob Chang</span><span class="role">Software engineer, DRW Trading</span></span><span class="x" data-url="https://x.com/jce83014101">@jce83014101</span><span class="web" data-url="https://jacobechang.com">jacobechang.com</span></span>
       </div>
     </div>
   </a>
@@ -366,7 +373,7 @@
       <div class="tags"><span class="tag coinbase">Coinbase co-host</span><span class="tag">Virtual</span><span class="tag">Builders</span></div>
       <div class="people">
         <div class="people-label">Connect with</div>
-        <span class="person"><span class="avatar">CL</span><span class="who"><span class="name">Chainlink Community team</span><span class="role">Hosts — the room where Coinbase devrel shows up</span></span><span class="x">@chainlink</span></span>
+        <span class="person"><span class="avatar">CL<img src="https://unavatar.io/twitter/chainlink" alt="" loading="lazy" onerror="this.remove()"></span><span class="who"><span class="name">Chainlink Community team</span><span class="role">Hosts — the room where Coinbase devrel shows up</span></span><span class="x" data-url="https://x.com/chainlink">@chainlink</span><span class="web" data-url="https://chain.link">chain.link</span></span>
       </div>
     </div>
   </a>
@@ -383,7 +390,7 @@
       <div class="tags"><span class="tag coinbase">Arkham</span><span class="tag">Institutional</span><span class="tag">After hours</span></div>
       <div class="people">
         <div class="people-label">Connect with</div>
-        <span class="person"><span class="avatar">AR</span><span class="who"><span class="name">Arkham team</span><span class="role">Hosts — the onchain "source of truth" crew</span></span><span class="x">@arkham</span></span>
+        <span class="person"><span class="avatar">AR<img src="https://unavatar.io/twitter/arkham" alt="" loading="lazy" onerror="this.remove()"></span><span class="who"><span class="name">Arkham team</span><span class="role">Hosts — the onchain "source of truth" crew</span></span><span class="x" data-url="https://x.com/arkham">@arkham</span><span class="web" data-url="https://arkhamintelligence.com">arkhamintelligence.com</span></span>
       </div>
     </div>
   </a>
@@ -397,9 +404,9 @@
       <div class="tags"><span class="tag">Financial press</span><span class="tag">Dinner</span></div>
       <div class="people">
         <div class="people-label">Connect with</div>
-        <span class="person"><span class="avatar">FC</span><span class="who"><span class="name">Frank Chaparro</span><span class="role">Head of Strategic Comms, GSR — ex-The Block founding reporter</span></span><span class="x">@fintechfrank</span></span>
-        <span class="person"><span class="avatar">YY</span><span class="who"><span class="name">Yueqi Yang</span><span class="role">Crypto reporter, Bloomberg</span></span><span class="x">@Yueqi_Yang</span></span>
-        <span class="person"><span class="avatar">AS</span><span class="who"><span class="name">Aubrey Strobel</span><span class="role">Crypto comms &amp; media personality</span></span><span class="x">@aubreystrobel</span></span>
+        <span class="person"><span class="avatar">FC<img src="https://unavatar.io/twitter/fintechfrank" alt="" loading="lazy" onerror="this.remove()"></span><span class="who"><span class="name">Frank Chaparro</span><span class="role">Head of Strategic Comms, GSR — ex-The Block founding reporter</span></span><span class="x" data-url="https://x.com/fintechfrank">@fintechfrank</span></span>
+        <span class="person"><span class="avatar">YY<img src="https://unavatar.io/twitter/Yueqi_Yang" alt="" loading="lazy" onerror="this.remove()"></span><span class="who"><span class="name">Yueqi Yang</span><span class="role">Crypto reporter, Bloomberg</span></span><span class="x" data-url="https://x.com/Yueqi_Yang">@Yueqi_Yang</span></span>
+        <span class="person"><span class="avatar">AS<img src="https://unavatar.io/twitter/aubreystrobel" alt="" loading="lazy" onerror="this.remove()"></span><span class="who"><span class="name">Aubrey Strobel</span><span class="role">Crypto comms &amp; media personality</span></span><span class="x" data-url="https://x.com/aubreystrobel">@aubreystrobel</span></span>
       </div>
     </div>
   </a>
@@ -413,7 +420,7 @@
       <div class="tags"><span class="tag coinbase">USDC crowd</span><span class="tag">Stablecoins</span><span class="tag">Drinks</span></div>
       <div class="people">
         <div class="people-label">Connect with</div>
-        <span class="person"><span class="avatar">AB</span><span class="who"><span class="name">Augustus National Bank team</span><span class="role">Hosts — newly chartered, stablecoin-native bank</span></span><span class="x">@augustus_bank</span></span>
+        <span class="person"><span class="avatar">AB<img src="https://unavatar.io/twitter/augustus_bank" alt="" loading="lazy" onerror="this.remove()"></span><span class="who"><span class="name">Augustus National Bank team</span><span class="role">Hosts — newly chartered, stablecoin-native bank</span></span><span class="x" data-url="https://x.com/augustus_bank">@augustus_bank</span></span>
       </div>
     </div>
   </a>
@@ -430,8 +437,8 @@
       <div class="tags"><span class="tag">Holiday party</span><span class="tag">Venue flex</span></div>
       <div class="people">
         <div class="people-label">Connect with</div>
-        <span class="person"><span class="avatar">LB</span><span class="who"><span class="name">Larissa Bundziak</span><span class="role">Host — Eden</span></span><span class="x">@larissabundziak</span></span>
-        <span class="person"><span class="avatar">EL</span><span class="who"><span class="name">Ebony Lewkovitz</span><span class="role">Host — Eden</span></span><span class="x">@ebonylewkovitz</span></span>
+        <span class="person"><span class="avatar">LB<img src="https://images.lumacdn.com/avatars/ue/268d407c-0708-44ee-9638-682dbf0cdb25.jpg" alt="" loading="lazy" onerror="this.remove()"></span><span class="who"><span class="name">Larissa Bundziak</span><span class="role">Host — Eden</span></span><span class="x" data-url="https://x.com/larissabundziak">@larissabundziak</span></span>
+        <span class="person"><span class="avatar">EL<img src="https://images.lumacdn.com/uploads/tn/12611eab-39d4-48ff-8ab4-43b46aab74e3.jpg" alt="" loading="lazy" onerror="this.remove()"></span><span class="who"><span class="name">Ebony Lewkovitz</span><span class="role">Host — Eden</span></span><span class="x" data-url="https://x.com/ebonylewkovitz">@ebonylewkovitz</span></span>
       </div>
     </div>
   </a>
@@ -445,14 +452,14 @@
       <div class="tags"><span class="tag">Privacy</span><span class="tag">Pop-up</span></div>
       <div class="people">
         <div class="people-label">Connect with</div>
-        <span class="person"><span class="avatar">AQ</span><span class="who"><span class="name">Andrew Quigley</span><span class="role">Partnerships @ Alchemy · admin, NYC Blockchain Network</span></span><span class="x">@0xaqueous</span></span>
-        <span class="person"><span class="avatar">MB</span><span class="who"><span class="name">Mylo Bennett</span><span class="role">Zcash educator</span></span><span class="x">@zReadyMouse</span></span>
+        <span class="person"><span class="avatar">AQ<img src="https://images.lumacdn.com/avatars/nv/7b2d200b-6eb3-4bb8-8a3a-408940f0ce81.jpg" alt="" loading="lazy" onerror="this.remove()"></span><span class="who"><span class="name">Andrew Quigley</span><span class="role">Partnerships @ Alchemy · admin, NYC Blockchain Network</span></span><span class="x" data-url="https://x.com/0xaqueous">@0xaqueous</span></span>
+        <span class="person"><span class="avatar">MB<img src="https://images.lumacdn.com/uploads/dj/b164dd9e-4e9d-43ca-ae77-c06bcec2b329.jpg" alt="" loading="lazy" onerror="this.remove()"></span><span class="who"><span class="name">Mylo Bennett</span><span class="role">Zcash educator</span></span><span class="x" data-url="https://x.com/zReadyMouse">@zReadyMouse</span><span class="web" data-url="https://github.com/ReadyMouse">github</span></span>
       </div>
     </div>
   </a>
 
   <footer>
-    <div>Compiled Dec 4, 2026 · all events in New York unless marked virtual · hosts via Luma</div>
+    <div>Compiled Dec 4, 2026 · all events in New York unless marked virtual · people, photos & contacts via Luma and X</div>
     <div>Follow for Coinbase drops: <a href="https://luma.com/coinbaseevents" target="_blank" rel="noopener">Coinbase Events</a> · <a href="https://luma.com/BaseEvents" target="_blank" rel="noopener">Base Community Events</a></div>
   </footer>
 
@@ -487,12 +494,12 @@
   }, { threshold: 0.5 });
   counters.forEach(c => cio.observe(c));
 
-  // X handles open x.com without triggering the card link
-  document.querySelectorAll('.person .x').forEach(el => {
+  // contact links open without triggering the card link
+  document.querySelectorAll('.person [data-url]').forEach(el => {
     el.addEventListener('click', (e) => {
       e.preventDefault();
       e.stopPropagation();
-      window.open('https://x.com/' + el.textContent.replace('@', '').trim(), '_blank', 'noopener');
+      window.open(el.dataset.url, '_blank', 'noopener');
     });
   });
 </script>
