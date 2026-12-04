@@ -26,70 +26,99 @@
     color: var(--text);
     line-height: 1.55;
     -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
   }
+
+  /* ---------- animated background ---------- */
   .aurora {
-    position: fixed; inset: 0; z-index: -1; overflow: hidden;
+    position: fixed; inset: -20%; z-index: -1;
     background:
-      radial-gradient(ellipse 60% 40% at 15% 0%, rgba(0, 82, 255, .18), transparent 60%),
-      radial-gradient(ellipse 50% 35% at 85% 15%, rgba(120, 80, 255, .12), transparent 60%),
-      radial-gradient(ellipse 55% 45% at 50% 100%, rgba(0, 82, 255, .08), transparent 65%);
+      radial-gradient(ellipse 55% 38% at 18% 8%, rgba(0, 82, 255, .20), transparent 60%),
+      radial-gradient(ellipse 45% 32% at 85% 18%, rgba(120, 80, 255, .13), transparent 60%),
+      radial-gradient(ellipse 50% 40% at 50% 100%, rgba(0, 82, 255, .09), transparent 65%);
+    animation: drift 26s ease-in-out infinite alternate;
+    will-change: transform;
   }
+  @keyframes drift {
+    0%   { transform: translate3d(0, 0, 0) scale(1); }
+    50%  { transform: translate3d(-2.5%, 2%, 0) scale(1.05); }
+    100% { transform: translate3d(2.5%, -2%, 0) scale(1); }
+  }
+
   .wrap { max-width: 880px; margin: 0 auto; padding: 56px 24px 80px; }
 
+  /* ---------- scroll reveal ---------- */
+  .reveal { opacity: 0; transform: translateY(26px); transition: opacity .7s cubic-bezier(.22,.61,.36,1), transform .7s cubic-bezier(.22,.61,.36,1); }
+  .reveal.in { opacity: 1; transform: none; }
+
   /* ---------- header ---------- */
-  header { text-align: center; margin-bottom: 44px; }
+  header { text-align: center; margin-bottom: 40px; }
   .eyebrow {
     display: inline-flex; align-items: center; gap: 8px;
     font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
     color: var(--cb-blue); background: var(--cb-blue-soft);
     border: 1px solid rgba(0, 82, 255, .35);
     padding: 6px 14px; border-radius: 100px; margin-bottom: 20px;
+    animation: fadeDown .8s cubic-bezier(.22,.61,.36,1) both;
   }
-  .eyebrow .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--cb-blue); }
+  .eyebrow .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--cb-blue); animation: pulse 2.4s ease-in-out infinite; }
+  @keyframes pulse { 0%,100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.7); opacity: .5; } }
+  @keyframes fadeDown { from { opacity: 0; transform: translateY(-14px); } to { opacity: 1; transform: none; } }
   h1 {
     font-size: clamp(30px, 5vw, 44px); font-weight: 800; letter-spacing: -.02em;
     line-height: 1.12; margin-bottom: 14px;
-    background: linear-gradient(135deg, #fff 30%, #a8bcff 100%);
+    background: linear-gradient(120deg, #fff 25%, #8db4ff 45%, #fff 65%);
+    background-size: 220% 100%;
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+    animation: shimmer 7s linear infinite, fadeDown .8s .1s cubic-bezier(.22,.61,.36,1) both;
+  }
+  @keyframes shimmer { 0% { background-position: 110% 0; } 100% { background-position: -110% 0; } }
+  .sub { color: var(--text-dim); font-size: 16px; max-width: 580px; margin: 0 auto; animation: fadeDown .8s .2s cubic-bezier(.22,.61,.36,1) both; }
+  .sub strong { color: var(--text); font-weight: 600; }
+
+  /* ---------- stat bar ---------- */
+  .stats {
+    display: flex; justify-content: center; gap: 36px; margin: 30px 0 4px;
+    animation: fadeDown .8s .3s cubic-bezier(.22,.61,.36,1) both;
+  }
+  .stat { text-align: center; }
+  .stat .num {
+    font-size: 28px; font-weight: 800; letter-spacing: -.02em;
+    background: linear-gradient(135deg, #fff, #8db4ff);
     -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
   }
-  .sub { color: var(--text-dim); font-size: 16px; max-width: 560px; margin: 0 auto; }
-  .sub strong { color: var(--text); font-weight: 600; }
+  .stat .lbl { font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--text-dim); }
 
   /* ---------- verdict banner ---------- */
   .verdict {
-    margin: 36px 0 8px;
+    margin: 34px 0 8px;
     padding: 20px 24px;
     border-radius: 16px;
     background: linear-gradient(135deg, rgba(0,82,255,.16), rgba(0,82,255,.05));
     border: 1px solid rgba(0, 82, 255, .35);
     display: flex; gap: 16px; align-items: flex-start;
+    transition: border-color .3s ease, box-shadow .3s ease;
   }
+  .verdict:hover { border-color: rgba(0,82,255,.6); box-shadow: 0 12px 44px -14px rgba(0,82,255,.35); }
   .verdict .icon {
     flex: 0 0 40px; height: 40px; border-radius: 12px;
     background: var(--cb-blue); display: grid; place-items: center;
     font-size: 20px; font-weight: 800; color: #fff;
+    box-shadow: 0 4px 18px -4px rgba(0,82,255,.7);
   }
   .verdict h2 { font-size: 16px; font-weight: 700; margin-bottom: 4px; }
   .verdict p { color: var(--text-dim); font-size: 14px; }
   .verdict p strong { color: var(--text); }
 
   /* ---------- section labels ---------- */
-  .section-label {
-    display: flex; align-items: center; gap: 14px;
-    margin: 44px 0 18px;
-  }
-  .section-label h3 {
-    font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
-    color: var(--text-dim); white-space: nowrap;
-  }
-  .section-label .line { flex: 1; height: 1px; background: var(--border); }
-  .section-label .count {
-    font-size: 11px; font-weight: 700; color: var(--cb-blue);
-    background: var(--cb-blue-soft); border-radius: 100px; padding: 3px 10px;
-  }
+  .section-label { display: flex; align-items: center; gap: 14px; margin: 44px 0 18px; }
+  .section-label h3 { font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--text-dim); white-space: nowrap; }
+  .section-label .line { flex: 1; height: 1px; background: linear-gradient(90deg, var(--border), transparent); }
+  .section-label .count { font-size: 11px; font-weight: 700; color: var(--cb-blue); background: var(--cb-blue-soft); border-radius: 100px; padding: 3px 10px; }
 
   /* ---------- event cards ---------- */
   .card {
+    position: relative; overflow: hidden;
     display: flex; gap: 20px;
     background: var(--bg-card);
     border: 1px solid var(--border);
@@ -97,13 +126,21 @@
     padding: 22px 24px;
     margin-bottom: 14px;
     text-decoration: none; color: inherit;
-    transition: transform .18s ease, background .18s ease, border-color .18s ease, box-shadow .18s ease;
+    transition: transform .25s cubic-bezier(.22,.61,.36,1), background .25s ease, border-color .25s ease, box-shadow .25s ease;
   }
+  .card::before {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,.06) 50%, transparent 60%);
+    transform: translateX(-110%);
+    transition: transform .7s ease;
+    pointer-events: none;
+  }
+  .card:hover::before { transform: translateX(110%); }
   .card:hover {
     background: var(--bg-card-hover);
     border-color: rgba(0, 82, 255, .45);
-    transform: translateY(-2px);
-    box-shadow: 0 12px 40px -12px rgba(0, 82, 255, .25);
+    transform: translateY(-3px);
+    box-shadow: 0 14px 44px -12px rgba(0, 82, 255, .28);
   }
   .date-badge {
     flex: 0 0 64px; text-align: center;
@@ -111,31 +148,86 @@
     border: 1px solid var(--border);
     border-radius: 14px; padding: 10px 0;
     align-self: flex-start;
+    transition: transform .25s cubic-bezier(.22,.61,.36,1), background .25s ease;
   }
+  .card:hover .date-badge { transform: scale(1.06) rotate(-1.5deg); }
   .date-badge .mon { font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--cb-blue); }
   .date-badge .day { font-size: 26px; font-weight: 800; line-height: 1.15; }
   .date-badge .dow { font-size: 10px; color: var(--text-dim); text-transform: uppercase; letter-spacing: .08em; }
-  .card.spotlight .date-badge { background: var(--cb-blue); border-color: var(--cb-blue); }
-  .card.spotlight .date-badge .mon, .card.spotlight .date-badge .dow { color: rgba(255,255,255,.75); }
+  .card.spotlight { border-color: rgba(0,82,255,.5); }
+  .card.spotlight .date-badge { background: var(--cb-blue); border-color: var(--cb-blue); animation: glow 3s ease-in-out infinite; }
+  @keyframes glow {
+    0%,100% { box-shadow: 0 0 0 0 rgba(0,82,255,.5); }
+    50% { box-shadow: 0 0 24px 2px rgba(0,82,255,.45); }
+  }
+  .card.spotlight .date-badge .mon, .card.spotlight .date-badge .dow { color: rgba(255,255,255,.8); }
   .card.spotlight .date-badge .day { color: #fff; }
 
   .card-body { flex: 1; min-width: 0; }
   .card-title { font-size: 17px; font-weight: 700; letter-spacing: -.01em; margin-bottom: 5px; }
-  .card-title .arrow { color: var(--cb-blue); font-weight: 400; margin-left: 6px; font-size: 14px; }
+  .card-title .arrow { color: var(--cb-blue); font-weight: 400; margin-left: 6px; font-size: 14px; display: inline-block; transition: transform .25s ease; }
+  .card:hover .card-title .arrow { transform: translateX(5px); }
   .card-meta { font-size: 13.5px; color: var(--text-dim); margin-bottom: 10px; }
   .card-meta .sep { margin: 0 7px; opacity: .5; }
   .card-note { font-size: 13.5px; color: var(--text-dim); }
   .card-note strong { color: var(--text); font-weight: 600; }
+
   .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
   .tag {
     font-size: 11px; font-weight: 600; letter-spacing: .03em;
     padding: 4px 10px; border-radius: 100px;
     background: rgba(255,255,255,.06); border: 1px solid var(--border); color: var(--text-dim);
+    transition: transform .2s ease, border-color .2s ease;
   }
+  .card:hover .tag { border-color: rgba(255,255,255,.16); }
   .tag.coinbase { background: var(--cb-blue-soft); border-color: rgba(0,82,255,.4); color: #8db4ff; }
   .tag.gold { background: rgba(245,194,107,.1); border-color: rgba(245,194,107,.35); color: var(--gold); }
   .tag.green { background: rgba(74,222,128,.08); border-color: rgba(74,222,128,.3); color: var(--green); }
   .tag.red { background: rgba(248,113,113,.08); border-color: rgba(248,113,113,.3); color: var(--red); }
+
+  /* ---------- people ---------- */
+  .people {
+    margin-top: 14px; padding-top: 14px;
+    border-top: 1px dashed rgba(255,255,255,.1);
+  }
+  .people-label {
+    font-size: 10.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--cb-blue); margin-bottom: 10px; display: flex; align-items: center; gap: 7px;
+  }
+  .people-label::before {
+    content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--cb-blue);
+    animation: pulse 2.4s ease-in-out infinite;
+  }
+  .person {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: rgba(255,255,255,.045);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 5px 14px 5px 6px;
+    margin: 0 8px 8px 0;
+    transition: transform .2s cubic-bezier(.22,.61,.36,1), border-color .2s ease, background .2s ease;
+  }
+  .person:hover {
+    transform: translateY(-2px) scale(1.03);
+    border-color: rgba(0,82,255,.5);
+    background: rgba(0,82,255,.1);
+  }
+  .person .avatar {
+    width: 30px; height: 30px; border-radius: 50%;
+    display: grid; place-items: center;
+    font-size: 11px; font-weight: 800; color: #fff;
+    background: linear-gradient(135deg, var(--cb-blue), #6a5cff);
+    flex: 0 0 30px;
+  }
+  .person .who { line-height: 1.3; }
+  .person .name { font-size: 13px; font-weight: 700; display: block; }
+  .person .role { font-size: 11.5px; color: var(--text-dim); display: block; }
+  .person .x {
+    font-size: 11px; font-weight: 700; color: var(--cb-blue);
+    text-decoration: none; margin-left: 4px; cursor: pointer;
+    opacity: .85; transition: opacity .2s;
+  }
+  .person .x:hover { opacity: 1; text-decoration: underline; }
 
   /* ---------- footer ---------- */
   footer {
@@ -144,13 +236,18 @@
     display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
     font-size: 12.5px; color: var(--text-dim);
   }
-  footer a { color: var(--cb-blue); text-decoration: none; }
+  footer a { color: var(--cb-blue); text-decoration: none; transition: opacity .2s; }
   footer a:hover { text-decoration: underline; }
 
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .reveal { opacity: 1; transform: none; }
+  }
   @media (max-width: 560px) {
     .card { gap: 14px; padding: 18px; }
     .date-badge { flex-basis: 54px; }
     .date-badge .day { font-size: 22px; }
+    .stats { gap: 24px; }
   }
 </style>
 </head>
@@ -162,10 +259,15 @@
     <div class="eyebrow"><span class="dot"></span>Curated · Dec 4, 2026</div>
     <h1>Coinbase-Adjacent Events<br>in New York</h1>
     <p class="sub">You asked about events like the <strong>Prediction Markets Afterparty</strong> but Coinbase-related.
-    The short answer: <strong>nothing Coinbase-branded in NY right now</strong> — but here's the honest map of what's closest, all in New York.</p>
+    The short answer: <strong>nothing Coinbase-branded in NY right now</strong> — but here's the honest map of what's closest, all in New York, with the people worth knowing at each one.</p>
+    <div class="stats">
+      <div class="stat"><div class="num" data-count="9">0</div><div class="lbl">Events</div></div>
+      <div class="stat"><div class="num" data-count="4">0</div><div class="lbl">Predict week</div></div>
+      <div class="stat"><div class="num" data-count="12">0</div><div class="lbl">Key people</div></div>
+    </div>
   </header>
 
-  <div class="verdict">
+  <div class="verdict reveal">
     <div class="icon">i</div>
     <div>
       <h2>The Coinbase angle</h2>
@@ -174,112 +276,192 @@
   </div>
 
   <!-- ============ THE REFERENCE ============ -->
-  <div class="section-label"><h3>The one you found</h3><div class="line"></div><span class="count">1</span></div>
+  <div class="section-label reveal"><h3>The one you found</h3><div class="line"></div><span class="count">1</span></div>
 
-  <a class="card spotlight" href="https://luma.com/32v3ncfy" target="_blank" rel="noopener">
+  <a class="card spotlight reveal" href="https://luma.com/32v3ncfy" target="_blank" rel="noopener">
     <div class="date-badge"><div class="mon">Dec</div><div class="day">9</div><div class="dow">Wed</div></div>
     <div class="card-body">
       <div class="card-title">Prediction Markets Afterparty <span class="arrow">→</span></div>
       <div class="card-meta">Gondor<span class="sep">·</span>6:00 – 9:00 PM<span class="sep">·</span>Midtown (invite-only)</div>
-      <div class="card-note">Afterparty for <strong>Predict 2026</strong>, the institutional prediction-markets conference (Dec 7–9). Traders, founders, investors. Hosted by Gondor, a Polymarket margin-account startup.</div>
+      <div class="card-note">Afterparty for <strong>Predict 2026</strong>, the institutional prediction-markets conference (Dec 7–9). Traders, founders, investors.</div>
       <div class="tags"><span class="tag gold">Approval required</span><span class="tag">Prediction markets</span><span class="tag">Predict week</span></div>
+      <div class="people">
+        <div class="people-label">Connect with</div>
+        <span class="person"><span class="avatar">AI</span><span class="who"><span class="name">Arsenii Iatskar</span><span class="role">Founder, Gondor — he wrote the invite</span></span><span class="x">@iatskar</span></span>
+      </div>
     </div>
   </a>
 
   <!-- ============ PREDICT WEEK ============ -->
-  <div class="section-label"><h3>Same week, same vibe</h3><div class="line"></div><span class="count">3</span></div>
+  <div class="section-label reveal"><h3>Same week, same vibe</h3><div class="line"></div><span class="count">3</span></div>
 
-  <a class="card" href="https://luma.com/CryptoMondaysWallStreetHoliday26" target="_blank" rel="noopener">
+  <a class="card reveal" href="https://luma.com/CryptoMondaysWallStreetHoliday26" target="_blank" rel="noopener">
     <div class="date-badge"><div class="mon">Dec</div><div class="day">7</div><div class="dow">Mon</div></div>
     <div class="card-body">
       <div class="card-title">CMWallStreet × Etherealize × World.inc Holiday Party <span class="arrow">→</span></div>
       <div class="card-meta">NFTvip + CM Wall Street + Hamptons Masterminds<span class="sep">·</span>5:30 PM<span class="sep">·</span>Midtown East</div>
       <div class="card-note">Wall Street crypto crowd's holiday party with Troutman Pepper Locke — kicks off Predict week.</div>
       <div class="tags"><span class="tag red">Waitlist</span><span class="tag">Holiday party</span><span class="tag">Predict week</span></div>
+      <div class="people">
+        <div class="people-label">Connect with</div>
+        <span class="person"><span class="avatar">JL</span><span class="who"><span class="name">Julie Lamb</span><span class="role">Host — super connector, founder, investor</span></span><span class="x">@How2WithJulieSu</span></span>
+        <span class="person"><span class="avatar">JC</span><span class="who"><span class="name">Joseph Cox</span><span class="role">Host — crypto quant investment manager</span></span></span>
+      </div>
     </div>
   </a>
 
-  <a class="card" href="https://luma.com/newyorkdecember" target="_blank" rel="noopener">
+  <a class="card reveal" href="https://luma.com/newyorkdecember" target="_blank" rel="noopener">
     <div class="date-badge"><div class="mon">Dec</div><div class="day">8</div><div class="dow">Tue</div></div>
     <div class="card-body">
       <div class="card-title">Assets &amp; Access NYC @ Pubkey <span class="arrow">→</span></div>
       <div class="card-meta">Introduction.com<span class="sep">·</span>6:00 PM<span class="sep">·</span>Pubkey, Greenwich Village</div>
-      <div class="card-note">Mixer at the city's signature Bitcoin bar. 89+ already in.</div>
+      <div class="card-note">Mixer at the city's signature Bitcoin bar, run by an invite-only founder/executive network. 89+ already in.</div>
       <div class="tags"><span class="tag green">Popular</span><span class="tag">Mixer</span><span class="tag">Predict week</span></div>
+      <div class="people">
+        <div class="people-label">Connect with</div>
+        <span class="person"><span class="avatar">AD</span><span class="who"><span class="name">Abi Dharshan</span><span class="role">Zerion (Series B) · Social Graph Ventures</span></span><span class="x">@abishek</span></span>
+        <span class="person"><span class="avatar">SY</span><span class="who"><span class="name">Sia Yu</span><span class="role">Head of Ops, Webot — Rill Wallet, Tenon Infra</span></span><span class="x">@sia_webot</span></span>
+      </div>
     </div>
   </a>
 
-  <a class="card" href="https://luma.com/recon" target="_blank" rel="noopener">
+  <a class="card reveal" href="https://luma.com/recon" target="_blank" rel="noopener">
     <div class="date-badge"><div class="mon">Dec</div><div class="day">9</div><div class="dow">Wed</div></div>
     <div class="card-body">
       <div class="card-title">ReCON — Coinspiracy II <span class="arrow">→</span></div>
       <div class="card-meta">Space DAO<span class="sep">·</span>7:00 PM<span class="sep">·</span>Times Square</div>
       <div class="card-note">Big-room crypto night the same evening as the Gondor afterparty. 208+ going.</div>
       <div class="tags"><span class="tag green">208+ going</span><span class="tag">Party</span><span class="tag">Predict week</span></div>
+      <div class="people">
+        <div class="people-label">Connect with</div>
+        <span class="person"><span class="avatar">JK</span><span class="who"><span class="name">James Knurbein</span><span class="role">Co-founder &amp; CEO, Verity Research</span></span></span>
+        <span class="person"><span class="avatar">JC</span><span class="who"><span class="name">Jacob Chang</span><span class="role">Software engineer, DRW Trading</span></span><span class="x">@jce83014101</span></span>
+      </div>
     </div>
   </a>
 
   <!-- ============ COINBASE-ADJACENT ============ -->
-  <div class="section-label"><h3>Closest to Coinbase</h3><div class="line"></div><span class="count">2</span></div>
+  <div class="section-label reveal"><h3>Closest to Coinbase</h3><div class="line"></div><span class="count">2</span></div>
 
-  <a class="card" href="https://luma.com/LinkLabCRE" target="_blank" rel="noopener">
+  <a class="card reveal" href="https://luma.com/LinkLabCRE" target="_blank" rel="noopener">
     <div class="date-badge"><div class="mon">Dec</div><div class="day">16</div><div class="dow">Wed</div></div>
     <div class="card-body">
-      <div class="card-title">LinkLab Masterclass: Chainlink CRE with Coinbase <span class="arrow">→</span></div>
+      <div class="card-title">LinkLab Masterclass: Chainlink CRE × x402 <span class="arrow">→</span></div>
       <div class="card-meta">Chainlink × Coinbase<span class="sep">·</span>3:00 PM ET<span class="sep">·</span>Virtual</div>
-      <div class="card-note">The one event this month <strong>Coinbase is actually co-hosting</strong> — developer masterclass on the Chainlink Runtime Environment. Virtual, but it's the direct line.</div>
+      <div class="card-note">The one event this month <strong>Coinbase is actually co-hosting</strong> — a developer masterclass on Chainlink Runtime Environment with x402, Coinbase's payments standard. Virtual, but it's the direct line.</div>
       <div class="tags"><span class="tag coinbase">Coinbase co-host</span><span class="tag">Virtual</span><span class="tag">Builders</span></div>
+      <div class="people">
+        <div class="people-label">Connect with</div>
+        <span class="person"><span class="avatar">CL</span><span class="who"><span class="name">Chainlink Community team</span><span class="role">Hosts — the room where Coinbase devrel shows up</span></span><span class="x">@chainlink</span></span>
+      </div>
     </div>
   </a>
 
-  <a class="card" href="https://luma.com/5oslj8tz" target="_blank" rel="noopener">
+  <a class="card reveal" href="https://luma.com/5oslj8tz" target="_blank" rel="noopener">
     <div class="date-badge"><div class="mon">Dec</div><div class="day">17</div><div class="dow">Thu</div></div>
     <div class="card-body">
       <div class="card-title">Dollars over Drinks — Augustus × StableDash × Variant <span class="arrow">→</span></div>
       <div class="card-meta">Augustus National Bank<span class="sep">·</span>6:00 PM<span class="sep">·</span>Manhattan</div>
-      <div class="card-note">The stablecoin crowd at drinks — USDC's world, which is Coinbase's world.</div>
+      <div class="card-note">The stablecoin crowd at drinks — USDC's world, which is Coinbase's world. Augustus holds OCC conditional approval and raised $210M.</div>
       <div class="tags"><span class="tag coinbase">USDC crowd</span><span class="tag">Stablecoins</span><span class="tag">Drinks</span></div>
+      <div class="people">
+        <div class="people-label">Connect with</div>
+        <span class="person"><span class="avatar">AB</span><span class="who"><span class="name">Augustus National Bank team</span><span class="role">Hosts — newly chartered, stablecoin-native bank</span></span><span class="x">@augustus_bank</span></span>
+      </div>
     </div>
   </a>
 
   <!-- ============ ALSO WORTH IT ============ -->
-  <div class="section-label"><h3>Also worth it this month</h3><div class="line"></div><span class="count">3</span></div>
+  <div class="section-label reveal"><h3>Also worth it this month</h3><div class="line"></div><span class="count">3</span></div>
 
-  <a class="card" href="https://luma.com/rfx0k115" target="_blank" rel="noopener">
+  <a class="card reveal" href="https://luma.com/rfx0k115" target="_blank" rel="noopener">
     <div class="date-badge"><div class="mon">Dec</div><div class="day">10</div><div class="dow">Thu</div></div>
     <div class="card-body">
       <div class="card-title">Onchain Intelligence: After Hours <span class="arrow">→</span></div>
       <div class="card-meta">McDermott Will &amp; Schulte × Arkham × NAXO<span class="sep">·</span>6:30 PM<span class="sep">·</span>NoMad</div>
       <div class="card-note">Law-firm-and-analytics after hours — institutional onchain intelligence crowd.</div>
       <div class="tags"><span class="tag">Institutional</span><span class="tag">After hours</span></div>
+      <div class="people">
+        <div class="people-label">Connect with</div>
+        <span class="person"><span class="avatar">AR</span><span class="who"><span class="name">Arkham team</span><span class="role">Hosts — the onchain "source of truth" crew</span></span><span class="x">@arkham</span></span>
+      </div>
     </div>
   </a>
 
-  <a class="card" href="https://luma.com/cryptochrismukkuh" target="_blank" rel="noopener">
+  <a class="card reveal" href="https://luma.com/cryptochrismukkuh" target="_blank" rel="noopener">
     <div class="date-badge"><div class="mon">Dec</div><div class="day">14</div><div class="dow">Mon</div></div>
     <div class="card-body">
       <div class="card-title">Crypto Chrismukkuh <span class="arrow">→</span></div>
       <div class="card-meta">Hosted by Eden<span class="sep">·</span>7:00 PM<span class="sep">·</span>Intrepid Museum</div>
       <div class="card-note">The scene's holiday party — on an aircraft carrier.</div>
       <div class="tags"><span class="tag">Holiday party</span><span class="tag">Venue flex</span></div>
+      <div class="people">
+        <div class="people-label">Connect with</div>
+        <span class="person"><span class="avatar">LB</span><span class="who"><span class="name">Larissa Bundziak</span><span class="role">Host — Eden</span></span><span class="x">@larissabundziak</span></span>
+        <span class="person"><span class="avatar">EL</span><span class="who"><span class="name">Ebony Lewkovitz</span><span class="role">Host — Eden</span></span><span class="x">@ebonylewkovitz</span></span>
+      </div>
     </div>
   </a>
 
-  <a class="card" href="https://luma.com/v5d1arbu" target="_blank" rel="noopener">
+  <a class="card reveal" href="https://luma.com/v5d1arbu" target="_blank" rel="noopener">
     <div class="date-badge"><div class="mon">Dec</div><div class="day">18</div><div class="dow">Fri</div></div>
     <div class="card-body">
       <div class="card-title">NYC PubKey Privacy Pop-up <span class="arrow">→</span></div>
       <div class="card-meta">WebWipe × PubKey<span class="sep">·</span>5:00 PM<span class="sep">·</span>Pubkey, Greenwich Village</div>
       <div class="card-note">Privacy-focused pop-up back at the Bitcoin bar. 76+ going.</div>
       <div class="tags"><span class="tag">Privacy</span><span class="tag">Pop-up</span></div>
+      <div class="people">
+        <div class="people-label">Connect with</div>
+        <span class="person"><span class="avatar">AQ</span><span class="who"><span class="name">Andrew Quigley</span><span class="role">Partnerships @ Alchemy · admin, NYC Blockchain Network</span></span><span class="x">@0xaqueous</span></span>
+        <span class="person"><span class="avatar">MB</span><span class="who"><span class="name">Mylo Bennett</span><span class="role">Zcash educator</span></span><span class="x">@zReadyMouse</span></span>
+      </div>
     </div>
   </a>
 
   <footer>
-    <div>Compiled Dec 4, 2026 · all events in New York unless marked virtual</div>
+    <div>Compiled Dec 4, 2026 · all events in New York unless marked virtual · hosts via Luma</div>
     <div>Follow for Coinbase drops: <a href="https://luma.com/coinbaseevents" target="_blank" rel="noopener">Coinbase Events</a> · <a href="https://luma.com/BaseEvents" target="_blank" rel="noopener">Base Community Events</a></div>
   </footer>
 
 </div>
+
+<script>
+  // staggered scroll reveal
+  const els = [...document.querySelectorAll('.reveal')];
+  els.forEach((el, i) => el.style.transitionDelay = `${Math.min(i * 60, 360)}ms`);
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    }
+  }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+  els.forEach(el => io.observe(el));
+
+  // count-up stats
+  const counters = document.querySelectorAll('.num[data-count]');
+  const cio = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (!e.isIntersecting) continue;
+      cio.unobserve(e.target);
+      const target = +e.target.dataset.count;
+      const t0 = performance.now(), dur = 1200;
+      const tick = (t) => {
+        const p = Math.min((t - t0) / dur, 1);
+        e.target.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+        if (p < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }
+  }, { threshold: 0.5 });
+  counters.forEach(c => cio.observe(c));
+
+  // X handles open x.com without triggering the card link
+  document.querySelectorAll('.person .x').forEach(el => {
+    el.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      window.open('https://x.com/' + el.textContent.replace('@', '').trim(), '_blank', 'noopener');
+    });
+  });
+</script>
 </body>
 </html>
