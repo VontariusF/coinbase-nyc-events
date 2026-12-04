@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coinbase-Adjacent NYC · December 2026</title>
+<style>
+  :root {
+    --cb-blue: #0052FF;
+    --cb-blue-soft: rgba(0, 82, 255, .14);
+    --bg: #0a0e1a;
+    --bg-card: rgba(255, 255, 255, .035);
+    --bg-card-hover: rgba(255, 255, 255, .06);
+    --border: rgba(255, 255, 255, .08);
+    --text: #eef1f8;
+    --text-dim: #9aa3b8;
+    --gold: #f5c26b;
+    --green: #4ade80;
+    --red: #f87171;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  .aurora {
+    position: fixed; inset: 0; z-index: -1; overflow: hidden;
+    background:
+      radial-gradient(ellipse 60% 40% at 15% 0%, rgba(0, 82, 255, .18), transparent 60%),
+      radial-gradient(ellipse 50% 35% at 85% 15%, rgba(120, 80, 255, .12), transparent 60%),
+      radial-gradient(ellipse 55% 45% at 50% 100%, rgba(0, 82, 255, .08), transparent 65%);
+  }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 56px 24px 80px; }
+
+  /* ---------- header ---------- */
+  header { text-align: center; margin-bottom: 44px; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--cb-blue); background: var(--cb-blue-soft);
+    border: 1px solid rgba(0, 82, 255, .35);
+    padding: 6px 14px; border-radius: 100px; margin-bottom: 20px;
+  }
+  .eyebrow .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--cb-blue); }
+  h1 {
+    font-size: clamp(30px, 5vw, 44px); font-weight: 800; letter-spacing: -.02em;
+    line-height: 1.12; margin-bottom: 14px;
+    background: linear-gradient(135deg, #fff 30%, #a8bcff 100%);
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .sub { color: var(--text-dim); font-size: 16px; max-width: 560px; margin: 0 auto; }
+  .sub strong { color: var(--text); font-weight: 600; }
+
+  /* ---------- verdict banner ---------- */
+  .verdict {
+    margin: 36px 0 8px;
+    padding: 20px 24px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, rgba(0,82,255,.16), rgba(0,82,255,.05));
+    border: 1px solid rgba(0, 82, 255, .35);
+    display: flex; gap: 16px; align-items: flex-start;
+  }
+  .verdict .icon {
+    flex: 0 0 40px; height: 40px; border-radius: 12px;
+    background: var(--cb-blue); display: grid; place-items: center;
+    font-size: 20px; font-weight: 800; color: #fff;
+  }
+  .verdict h2 { font-size: 16px; font-weight: 700; margin-bottom: 4px; }
+  .verdict p { color: var(--text-dim); font-size: 14px; }
+  .verdict p strong { color: var(--text); }
+
+  /* ---------- section labels ---------- */
+  .section-label {
+    display: flex; align-items: center; gap: 14px;
+    margin: 44px 0 18px;
+  }
+  .section-label h3 {
+    font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--text-dim); white-space: nowrap;
+  }
+  .section-label .line { flex: 1; height: 1px; background: var(--border); }
+  .section-label .count {
+    font-size: 11px; font-weight: 700; color: var(--cb-blue);
+    background: var(--cb-blue-soft); border-radius: 100px; padding: 3px 10px;
+  }
+
+  /* ---------- event cards ---------- */
+  .card {
+    display: flex; gap: 20px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 22px 24px;
+    margin-bottom: 14px;
+    text-decoration: none; color: inherit;
+    transition: transform .18s ease, background .18s ease, border-color .18s ease, box-shadow .18s ease;
+  }
+  .card:hover {
+    background: var(--bg-card-hover);
+    border-color: rgba(0, 82, 255, .45);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px -12px rgba(0, 82, 255, .25);
+  }
+  .date-badge {
+    flex: 0 0 64px; text-align: center;
+    background: rgba(255,255,255,.05);
+    border: 1px solid var(--border);
+    border-radius: 14px; padding: 10px 0;
+    align-self: flex-start;
+  }
+  .date-badge .mon { font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--cb-blue); }
+  .date-badge .day { font-size: 26px; font-weight: 800; line-height: 1.15; }
+  .date-badge .dow { font-size: 10px; color: var(--text-dim); text-transform: uppercase; letter-spacing: .08em; }
+  .card.spotlight .date-badge { background: var(--cb-blue); border-color: var(--cb-blue); }
+  .card.spotlight .date-badge .mon, .card.spotlight .date-badge .dow { color: rgba(255,255,255,.75); }
+  .card.spotlight .date-badge .day { color: #fff; }
+
+  .card-body { flex: 1; min-width: 0; }
+  .card-title { font-size: 17px; font-weight: 700; letter-spacing: -.01em; margin-bottom: 5px; }
+  .card-title .arrow { color: var(--cb-blue); font-weight: 400; margin-left: 6px; font-size: 14px; }
+  .card-meta { font-size: 13.5px; color: var(--text-dim); margin-bottom: 10px; }
+  .card-meta .sep { margin: 0 7px; opacity: .5; }
+  .card-note { font-size: 13.5px; color: var(--text-dim); }
+  .card-note strong { color: var(--text); font-weight: 600; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .tag {
+    font-size: 11px; font-weight: 600; letter-spacing: .03em;
+    padding: 4px 10px; border-radius: 100px;
+    background: rgba(255,255,255,.06); border: 1px solid var(--border); color: var(--text-dim);
+  }
+  .tag.coinbase { background: var(--cb-blue-soft); border-color: rgba(0,82,255,.4); color: #8db4ff; }
+  .tag.gold { background: rgba(245,194,107,.1); border-color: rgba(245,194,107,.35); color: var(--gold); }
+  .tag.green { background: rgba(74,222,128,.08); border-color: rgba(74,222,128,.3); color: var(--green); }
+  .tag.red { background: rgba(248,113,113,.08); border-color: rgba(248,113,113,.3); color: var(--red); }
+
+  /* ---------- footer ---------- */
+  footer {
+    margin-top: 52px; padding-top: 24px;
+    border-top: 1px solid var(--border);
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    font-size: 12.5px; color: var(--text-dim);
+  }
+  footer a { color: var(--cb-blue); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+
+  @media (max-width: 560px) {
+    .card { gap: 14px; padding: 18px; }
+    .date-badge { flex-basis: 54px; }
+    .date-badge .day { font-size: 22px; }
+  }
+</style>
+</head>
+<body>
+<div class="aurora"></div>
+<div class="wrap">
+
+  <header>
+    <div class="eyebrow"><span class="dot"></span>Curated · Dec 4, 2026</div>
+    <h1>Coinbase-Adjacent Events<br>in New York</h1>
+    <p class="sub">You asked about events like the <strong>Prediction Markets Afterparty</strong> but Coinbase-related.
+    The short answer: <strong>nothing Coinbase-branded in NY right now</strong> — but here's the honest map of what's closest, all in New York.</p>
+  </header>
+
+  <div class="verdict">
+    <div class="icon">i</div>
+    <div>
+      <h2>The Coinbase angle</h2>
+      <p>Coinbase's prediction markets are <strong>powered by Kalshi</strong> (nationwide since January), and on Dec 2 news broke that Coinbase filed to launch <strong>its own prediction-market contracts</strong> (BTC, BNB, SOL, HYPE). Predict 2026 week (Dec 7–9) is the industry's moment in NYC — Kalshi's leadership is speaking; Coinbase has no event presence. Following <strong>Coinbase Events</strong> and <strong>Base Community Events</strong> on Luma is how you catch their next NY open house.</p>
+    </div>
+  </div>
+
+  <!-- ============ THE REFERENCE ============ -->
+  <div class="section-label"><h3>The one you found</h3><div class="line"></div><span class="count">1</span></div>
+
+  <a class="card spotlight" href="https://luma.com/32v3ncfy" target="_blank" rel="noopener">
+    <div class="date-badge"><div class="mon">Dec</div><div class="day">9</div><div class="dow">Wed</div></div>
+    <div class="card-body">
+      <div class="card-title">Prediction Markets Afterparty <span class="arrow">→</span></div>
+      <div class="card-meta">Gondor<span class="sep">·</span>6:00 – 9:00 PM<span class="sep">·</span>Midtown (invite-only)</div>
+      <div class="card-note">Afterparty for <strong>Predict 2026</strong>, the institutional prediction-markets conference (Dec 7–9). Traders, founders, investors. Hosted by Gondor, a Polymarket margin-account startup.</div>
+      <div class="tags"><span class="tag gold">Approval required</span><span class="tag">Prediction markets</span><span class="tag">Predict week</span></div>
+    </div>
+  </a>
+
+  <!-- ============ PREDICT WEEK ============ -->
+  <div class="section-label"><h3>Same week, same vibe</h3><div class="line"></div><span class="count">3</span></div>
+
+  <a class="card" href="https://luma.com/CryptoMondaysWallStreetHoliday26" target="_blank" rel="noopener">
+    <div class="date-badge"><div class="mon">Dec</div><div class="day">7</div><div class="dow">Mon</div></div>
+    <div class="card-body">
+      <div class="card-title">CMWallStreet × Etherealize × World.inc Holiday Party <span class="arrow">→</span></div>
+      <div class="card-meta">NFTvip + CM Wall Street + Hamptons Masterminds<span class="sep">·</span>5:30 PM<span class="sep">·</span>Midtown East</div>
+      <div class="card-note">Wall Street crypto crowd's holiday party with Troutman Pepper Locke — kicks off Predict week.</div>
+      <div class="tags"><span class="tag red">Waitlist</span><span class="tag">Holiday party</span><span class="tag">Predict week</span></div>
+    </div>
+  </a>
+
+  <a class="card" href="https://luma.com/newyorkdecember" target="_blank" rel="noopener">
+    <div class="date-badge"><div class="mon">Dec</div><div class="day">8</div><div class="dow">Tue</div></div>
+    <div class="card-body">
+      <div class="card-title">Assets &amp; Access NYC @ Pubkey <span class="arrow">→</span></div>
+      <div class="card-meta">Introduction.com<span class="sep">·</span>6:00 PM<span class="sep">·</span>Pubkey, Greenwich Village</div>
+      <div class="card-note">Mixer at the city's signature Bitcoin bar. 89+ already in.</div>
+      <div class="tags"><span class="tag green">Popular</span><span class="tag">Mixer</span><span class="tag">Predict week</span></div>
+    </div>
+  </a>
+
+  <a class="card" href="https://luma.com/recon" target="_blank" rel="noopener">
+    <div class="date-badge"><div class="mon">Dec</div><div class="day">9</div><div class="dow">Wed</div></div>
+    <div class="card-body">
+      <div class="card-title">ReCON — Coinspiracy II <span class="arrow">→</span></div>
+      <div class="card-meta">Space DAO<span class="sep">·</span>7:00 PM<span class="sep">·</span>Times Square</div>
+      <div class="card-note">Big-room crypto night the same evening as the Gondor afterparty. 208+ going.</div>
+      <div class="tags"><span class="tag green">208+ going</span><span class="tag">Party</span><span class="tag">Predict week</span></div>
+    </div>
+  </a>
+
+  <!-- ============ COINBASE-ADJACENT ============ -->
+  <div class="section-label"><h3>Closest to Coinbase</h3><div class="line"></div><span class="count">2</span></div>
+
+  <a class="card" href="https://luma.com/LinkLabCRE" target="_blank" rel="noopener">
+    <div class="date-badge"><div class="mon">Dec</div><div class="day">16</div><div class="dow">Wed</div></div>
+    <div class="card-body">
+      <div class="card-title">LinkLab Masterclass: Chainlink CRE with Coinbase <span class="arrow">→</span></div>
+      <div class="card-meta">Chainlink × Coinbase<span class="sep">·</span>3:00 PM ET<span class="sep">·</span>Virtual</div>
+      <div class="card-note">The one event this month <strong>Coinbase is actually co-hosting</strong> — developer masterclass on the Chainlink Runtime Environment. Virtual, but it's the direct line.</div>
+      <div class="tags"><span class="tag coinbase">Coinbase co-host</span><span class="tag">Virtual</span><span class="tag">Builders</span></div>
+    </div>
+  </a>
+
+  <a class="card" href="https://luma.com/5oslj8tz" target="_blank" rel="noopener">
+    <div class="date-badge"><div class="mon">Dec</div><div class="day">17</div><div class="dow">Thu</div></div>
+    <div class="card-body">
+      <div class="card-title">Dollars over Drinks — Augustus × StableDash × Variant <span class="arrow">→</span></div>
+      <div class="card-meta">Augustus National Bank<span class="sep">·</span>6:00 PM<span class="sep">·</span>Manhattan</div>
+      <div class="card-note">The stablecoin crowd at drinks — USDC's world, which is Coinbase's world.</div>
+      <div class="tags"><span class="tag coinbase">USDC crowd</span><span class="tag">Stablecoins</span><span class="tag">Drinks</span></div>
+    </div>
+  </a>
+
+  <!-- ============ ALSO WORTH IT ============ -->
+  <div class="section-label"><h3>Also worth it this month</h3><div class="line"></div><span class="count">3</span></div>
+
+  <a class="card" href="https://luma.com/rfx0k115" target="_blank" rel="noopener">
+    <div class="date-badge"><div class="mon">Dec</div><div class="day">10</div><div class="dow">Thu</div></div>
+    <div class="card-body">
+      <div class="card-title">Onchain Intelligence: After Hours <span class="arrow">→</span></div>
+      <div class="card-meta">McDermott Will &amp; Schulte × Arkham × NAXO<span class="sep">·</span>6:30 PM<span class="sep">·</span>NoMad</div>
+      <div class="card-note">Law-firm-and-analytics after hours — institutional onchain intelligence crowd.</div>
+      <div class="tags"><span class="tag">Institutional</span><span class="tag">After hours</span></div>
+    </div>
+  </a>
+
+  <a class="card" href="https://luma.com/cryptochrismukkuh" target="_blank" rel="noopener">
+    <div class="date-badge"><div class="mon">Dec</div><div class="day">14</div><div class="dow">Mon</div></div>
+    <div class="card-body">
+      <div class="card-title">Crypto Chrismukkuh <span class="arrow">→</span></div>
+      <div class="card-meta">Hosted by Eden<span class="sep">·</span>7:00 PM<span class="sep">·</span>Intrepid Museum</div>
+      <div class="card-note">The scene's holiday party — on an aircraft carrier.</div>
+      <div class="tags"><span class="tag">Holiday party</span><span class="tag">Venue flex</span></div>
+    </div>
+  </a>
+
+  <a class="card" href="https://luma.com/v5d1arbu" target="_blank" rel="noopener">
+    <div class="date-badge"><div class="mon">Dec</div><div class="day">18</div><div class="dow">Fri</div></div>
+    <div class="card-body">
+      <div class="card-title">NYC PubKey Privacy Pop-up <span class="arrow">→</span></div>
+      <div class="card-meta">WebWipe × PubKey<span class="sep">·</span>5:00 PM<span class="sep">·</span>Pubkey, Greenwich Village</div>
+      <div class="card-note">Privacy-focused pop-up back at the Bitcoin bar. 76+ going.</div>
+      <div class="tags"><span class="tag">Privacy</span><span class="tag">Pop-up</span></div>
+    </div>
+  </a>
+
+  <footer>
+    <div>Compiled Dec 4, 2026 · all events in New York unless marked virtual</div>
+    <div>Follow for Coinbase drops: <a href="https://luma.com/coinbaseevents" target="_blank" rel="noopener">Coinbase Events</a> · <a href="https://luma.com/BaseEvents" target="_blank" rel="noopener">Base Community Events</a></div>
+  </footer>
+
+</div>
+</body>
+</html>
