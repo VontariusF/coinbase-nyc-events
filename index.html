@@ -12,8 +12,11 @@
     --bg-card: rgba(255, 255, 255, .035);
     --bg-card-hover: rgba(255, 255, 255, .06);
     --border: rgba(255, 255, 255, .08);
+    --border-bright: rgba(255, 255, 255, .17);
     --text: #eef1f8;
     --text-dim: #9aa3b8;
+    --text-faint: #6b7488;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
     --gold: #f5c26b;
     --green: #4ade80;
     --red: #f87171;
@@ -225,6 +228,7 @@
     margin-left: auto; text-transform: none; font-size: 11px;
   }
   .person {
+    cursor: pointer;
     display: inline-flex; align-items: center; gap: 10px;
     background: rgba(255,255,255,.045);
     border: 1px solid var(--border);
@@ -279,25 +283,186 @@
   .ptag.builder  { background: rgba(251,146,60,.1);  border-color: rgba(251,146,60,.35);  color: var(--orange); }
   .ptag.ops      { background: rgba(154,163,184,.1); border-color: rgba(154,163,184,.35); color: var(--text-dim); }
 
-  /* ---------- footer ---------- */
-  footer {
-    margin-top: 52px; padding-top: 24px;
-    border-top: 1px solid var(--border);
-    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
-    font-size: 12.5px; color: var(--text-dim);
+  /* ---------- person detail modal ---------- */
+  .person:focus-visible { outline: 2px solid var(--cb-blue); outline-offset: 2px; }
+  .pm-overlay {
+    position: fixed; inset: 0; z-index: 200;
+    display: flex; align-items: center; justify-content: center;
+    padding: 24px;
+    background: rgba(4, 8, 20, .82);
+    opacity: 0; pointer-events: none; transition: opacity .22s ease;
   }
-  footer a { color: var(--cb-blue); text-decoration: none; transition: opacity .2s; }
-  footer a:hover { text-decoration: underline; }
+  .pm-overlay.open { opacity: 1; pointer-events: auto; }
+  .pm {
+    position: relative;
+    width: 100%; max-width: 560px; max-height: 86vh; overflow-y: auto;
+    background: linear-gradient(180deg, #111a2e 0%, #0c1322 100%);
+    border: 1px solid var(--border-bright); border-radius: 18px;
+    padding: 26px 26px 22px;
+    box-shadow: 0 30px 80px -20px rgba(0, 0, 0, .8), 0 0 0 1px rgba(0, 82, 255, .12);
+    transform: translateY(14px) scale(.98);
+    transition: transform .24s cubic-bezier(.2, .9, .3, 1);
+  }
+  .pm-overlay.open .pm { transform: translateY(0) scale(1); }
+  .pm-close {
+    position: absolute; top: 14px; right: 14px;
+    width: 34px; height: 34px; min-height: 34px;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(255, 255, 255, .05); color: var(--text-dim);
+    border: 1px solid var(--border); border-radius: 999px;
+    font-size: 14px; line-height: 1; cursor: pointer;
+    transition: background .2s, color .2s, border-color .2s;
+  }
+  .pm-close:hover { background: rgba(255, 255, 255, .1); color: var(--text); border-color: var(--border-bright); }
+  .pm-head { display: flex; align-items: center; gap: 16px; padding-right: 40px; }
+  .pm-head .avatar {
+    position: relative; overflow: hidden; border-radius: 50%;
+    width: 62px; height: 62px; flex: 0 0 62px;
+    display: grid; place-items: center;
+    font-size: 21px; font-weight: 800; color: #fff;
+    background: linear-gradient(135deg, var(--cb-blue), #6a5cff);
+  }
+  .pm-head .avatar img {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; border-radius: 50%;
+  }
+  .pm-tt { min-width: 0; }
+  .pm-name {
+    font-family: var(--serif); font-size: 25px; line-height: 1.15;
+    color: #fff; letter-spacing: -.01em;
+  }
+  .pm-role { margin-top: 3px; font-size: 13px; color: var(--text-dim); line-height: 1.45; }
+  .pm-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 16px; }
+  .pm-tag {
+    font-size: 11px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase;
+    padding: 4px 10px; border-radius: 999px;
+    background: rgba(0, 82, 255, .12); border: 1px solid rgba(0, 82, 255, .3); color: #8fb4ff;
+  }
+  .pm-tag.dom { background: rgba(255, 255, 255, .04); border-color: var(--border); color: var(--text-dim); }
+  .pm-bio {
+    margin-top: 16px; font-size: 14.5px; line-height: 1.65; color: #c3cde0;
+    padding-top: 16px; border-top: 1px solid var(--border);
+  }
+  .pm-links { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 16px; }
+  .pm-links a {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 9px 15px; min-height: 40px;
+    background: rgba(0, 82, 255, .1); border: 1px solid rgba(0, 82, 255, .3);
+    border-radius: 999px; color: #9db9ff; text-decoration: none;
+    font-size: 13px; font-weight: 500;
+    transition: background .2s, color .2s, transform .2s, border-color .2s;
+  }
+  .pm-links a:hover { background: rgba(0, 82, 255, .2); color: #fff; border-color: var(--cb-blue); transform: translateY(-1px); }
+  .pm-events { margin-top: 18px; }
+  .pm-events-label {
+    font-size: 10.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--text-faint); margin-bottom: 8px;
+  }
+  .pm-ev {
+    font-size: 13.5px; color: #cfd9ea; line-height: 1.5;
+    padding: 7px 0 7px 14px; position: relative;
+    border-bottom: 1px dashed rgba(255, 255, 255, .07);
+  }
+  .pm-ev:last-child { border-bottom: none; }
+  .pm-ev::before {
+    content: ""; position: absolute; left: 0; top: 14px;
+    width: 5px; height: 5px; border-radius: 999px;
+    background: var(--cb-blue); box-shadow: 0 0 8px rgba(0, 82, 255, .8);
+  }
+  body.pm-lock { overflow: hidden; }
 
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
     .reveal { opacity: 1; transform: none; }
   }
-  @media (max-width: 560px) {
-    .card { gap: 14px; padding: 18px; }
-    .date-badge { flex-basis: 54px; }
-    .date-badge .day { font-size: 22px; }
-    .stats { gap: 24px; }
+
+  /* ---------- mobile ---------- */
+  html { -webkit-tap-highlight-color: transparent; }
+  @media (max-width: 640px) {
+    .wrap { padding: 40px 16px 60px; }
+    h1 { font-size: clamp(27px, 7.6vw, 34px); }
+    .sub { font-size: 15px; }
+    .stats { gap: 22px; flex-wrap: wrap; }
+    .stat .num { font-size: 24px; }
+
+    /* filter chips: larger tap targets, tidy wrap */
+    .filterbar { margin: 22px 0 2px; }
+    .fchip { font-size: 12.5px; padding: 9px 16px; margin: 0 6px 8px 0; }
+    .fchip:active { background: var(--cb-blue); color: #fff; }
+
+    .verdict { padding: 16px; gap: 12px; }
+    .verdict .icon { flex-basis: 34px; height: 34px; font-size: 17px; border-radius: 10px; }
+    .verdict p { font-size: 13.5px; }
+
+    /* cards: tighter, badge slimmer */
+    .card { gap: 12px; padding: 16px; border-radius: 16px; }
+    .card:active { background: var(--bg-card-hover); border-color: rgba(0, 82, 255, .45); }
+    .date-badge { flex-basis: 52px; padding: 8px 0; border-radius: 12px; }
+    .date-badge .day { font-size: 21px; }
+    .date-badge .mon { font-size: 10px; }
+    .card-title { font-size: 16px; }
+    .card-meta { font-size: 12.5px; }
+    .card-meta .sep { margin: 0 5px; }
+    .card-note { font-size: 13px; }
+    .tag { font-size: 10.5px; }
+
+    /* section headers: title on its own row, hairline + count beneath */
+    .section-label { flex-wrap: wrap; row-gap: 6px; gap: 10px; }
+    .section-label h3 { flex: 1 0 100%; white-space: normal; overflow-wrap: anywhere; }
+    .section-label .line { flex: 1; min-width: 10px; }
+    .section-label .count { margin-left: auto; }
+
+    /* people: full-width stacked pills, nothing overflows */
+    .people { margin-top: 12px; padding-top: 12px; }
+    .people-label { flex-wrap: wrap; row-gap: 4px; }
+    .people-label .room { margin-left: 0; width: 100%; }
+    .person {
+      display: flex; width: 100%; margin: 0 0 8px 0;
+      padding: 6px 10px 6px 6px; border-radius: 16px;
+      overflow: hidden;
+    }
+    .person .avatar { width: 36px; height: 36px; flex-basis: 36px; }
+    .person .who { flex: 1; min-width: 0; }
+    .person .name { font-size: 12.5px; }
+    .person .role { font-size: 11px; }
+    .person .x, .person .web {
+      flex: 0 1 auto; min-width: 0; max-width: 34%;
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+      align-self: center; margin-left: 8px;
+      font-size: 11.5px; padding: 6px 2px; /* bigger hit area */
+    }
+    .ptag { font-size: 8.5px; }
+
+    /* detail view becomes a bottom sheet */
+    .pm-overlay { padding: 0; align-items: flex-end; }
+    .pm {
+      max-width: none; max-height: 88vh;
+      border-radius: 20px 20px 0 0; border-bottom: none;
+      padding: 22px 18px calc(26px + env(safe-area-inset-bottom, 0px));
+      transform: translateY(100%);
+    }
+    .pm-overlay.open .pm { transform: translateY(0); }
+    .pm-close { top: 10px; right: 12px; width: 42px; height: 42px; min-height: 42px; font-size: 15px; }
+    .pm-head { gap: 13px; padding-right: 48px; }
+    .pm-head .avatar { width: 52px; height: 52px; flex: 0 0 52px; font-size: 18px; }
+    .pm-name { font-size: 21px; }
+    .pm-role { font-size: 12.5px; }
+    .pm-bio { font-size: 14px; }
+    .pm-links a { font-size: 12.5px; padding: 10px 14px; }
+    .pm-ev { font-size: 13px; }
+  }
+  @media (max-width: 380px) {
+    .wrap { padding: 32px 12px 48px; }
+    .card { gap: 10px; padding: 14px 12px; }
+    .date-badge { flex-basis: 46px; }
+    .date-badge .day { font-size: 19px; }
+    .person .x, .person .web { font-size: 10.5px; margin-left: 4px; }
+  }
+  @media (hover: none) {
+    /* no hover states on touch — keep taps clean, avoid stuck hover */
+    .card:hover { transform: none; box-shadow: none; }
+    .card:hover::before { transform: translateX(-110%); }
+    .person:hover, .fchip:hover { transform: none; }
   }
 </style>
 </head>
@@ -531,11 +696,27 @@
     </div>
   </a>
 
-  <footer>
-    <div>Compiled Dec 4, 2026 · all events in New York unless marked virtual · rooms &amp; people via Orrery + Luma + X</div>
-    <div>Follow for Coinbase drops: <a href="https://luma.com/coinbaseevents" target="_blank" rel="noopener">Coinbase Events</a> · <a href="https://luma.com/BaseEvents" target="_blank" rel="noopener">Base Community Events</a></div>
-  </footer>
+</div>
 
+<!-- ============ person detail ============ -->
+<div class="pm-overlay" id="pmOverlay" aria-hidden="true">
+  <div class="pm" role="dialog" aria-modal="true" aria-labelledby="pmName">
+    <button class="pm-close" id="pmClose" type="button" aria-label="Close details">✕</button>
+    <div class="pm-head">
+      <span class="avatar" id="pmAvatar"></span>
+      <div class="pm-tt">
+        <div class="pm-name" id="pmName"></div>
+        <div class="pm-role" id="pmRole"></div>
+      </div>
+    </div>
+    <div class="pm-tags" id="pmTags"></div>
+    <p class="pm-bio" id="pmBio"></p>
+    <div class="pm-links" id="pmLinks"></div>
+    <div class="pm-events">
+      <div class="pm-events-label">Where you can meet them</div>
+      <div id="pmEvents"></div>
+    </div>
+  </div>
 </div>
 
 <script>
@@ -574,6 +755,128 @@
       e.stopPropagation();
       window.open(el.dataset.url, '_blank', 'noopener');
     });
+  });
+
+  // ---------- person detail ----------
+  const pmOverlay = document.getElementById('pmOverlay');
+  const pm = {
+    box: document.querySelector('.pm'),
+    avatar: document.getElementById('pmAvatar'),
+    name: document.getElementById('pmName'),
+    role: document.getElementById('pmRole'),
+    tags: document.getElementById('pmTags'),
+    bio: document.getElementById('pmBio'),
+    links: document.getElementById('pmLinks'),
+    events: document.getElementById('pmEvents'),
+    close: document.getElementById('pmClose')
+  };
+  let pmReturn = null;
+
+  const personName = (el) => (el.querySelector('.name')?.textContent || '').trim();
+  const personRole = (el) => (el.querySelector('.role')?.textContent || '').trim();
+
+  function personLinks(el) {
+    return [...el.querySelectorAll('[data-url]')].map(a => ({
+      url: a.dataset.url,
+      label: (a.textContent || '').trim() || a.dataset.url.replace(/^https?:\/\//, ''),
+      x: a.classList.contains('x')
+    }));
+  }
+
+  function cardMeta(card) {
+    const el = card.querySelector('.card-meta');
+    if (!el) return '';
+    const clone = el.cloneNode(true);
+    clone.querySelectorAll('.sep').forEach(s => s.replaceWith(' · '));
+    return clone.textContent.replace(/\s+/g, ' ').trim();
+  }
+
+  function personEvents(name) {
+    const found = [];
+    for (const card of document.querySelectorAll('.card')) {
+      const inCard = [...card.querySelectorAll('.person')].some(p => personName(p) === name);
+      if (!inCard) continue;
+      const title = (card.querySelector('.card-title')?.textContent || '').replace(/[→↗]\s*$/, '').replace(/\s+/g, ' ').trim();
+      if (!title || found.some(e => e.title === title)) continue;
+      const meta = cardMeta(card);
+      found.push({ title, meta, url: card.closest('a[href]')?.getAttribute('href') || '' });
+    }
+    return found;
+  }
+
+  function openPerson(el) {
+    const name = personName(el);
+    const role = personRole(el);
+    const links = personLinks(el);
+    const events = personEvents(name);
+
+    pm.avatar.innerHTML = el.querySelector('.avatar')?.innerHTML || '';
+    pm.name.textContent = name;
+    pm.role.textContent = role;
+
+    pm.tags.innerHTML = '';
+    for (const t of el.querySelectorAll('.ptag')) {
+      const kind = (t.className.match(/host|guest|investor|founder|media|finance|builder|ops/) || [''])[0];
+      const s = document.createElement('span');
+      s.className = 'pm-tag' + (kind === 'host' || kind === 'guest' ? '' : ' dom');
+      s.textContent = (t.textContent || '').trim();
+      pm.tags.appendChild(s);
+    }
+
+    const bio = [];
+    if (events.length === 1) bio.push(`On the list for “${events[0].title}” in this roundup.`);
+    else if (events.length > 1) bio.push(`On the lists for ${events.length} events in this roundup: ${events.map(e => `“${e.title}”`).join(', ')}.`);
+    if (links.length) bio.push(`Reach out at ${links.map(l => l.label).join(' or ')}.`);
+    pm.bio.textContent = bio.join(' ');
+    pm.bio.style.display = bio.length ? '' : 'none';
+
+    pm.links.innerHTML = '';
+    for (const l of links) {
+      const a = document.createElement('a');
+      a.href = l.url; a.target = '_blank'; a.rel = 'noopener';
+      a.textContent = `${l.x ? '𝕏' : '↗'} ${l.label}`;
+      pm.links.appendChild(a);
+    }
+    pm.links.style.display = links.length ? '' : 'none';
+
+    pm.events.innerHTML = '';
+    for (const ev of events) {
+      const row = ev.url ? document.createElement('a') : document.createElement('div');
+      row.className = 'pm-ev';
+      if (ev.url) { row.href = ev.url; row.target = '_blank'; row.rel = 'noopener'; }
+      row.textContent = ev.meta ? `${ev.title} · ${ev.meta}` : ev.title;
+      pm.events.appendChild(row);
+    }
+    pm.events.parentElement.style.display = events.length ? '' : 'none';
+
+    pmReturn = el;
+    pmOverlay.classList.add('open');
+    pmOverlay.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('pm-lock');
+    pm.box.scrollTop = 0;
+    setTimeout(() => pm.close.focus(), 60);
+  }
+
+  function closePerson() {
+    pmOverlay.classList.remove('open');
+    pmOverlay.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('pm-lock');
+    if (pmReturn && pmReturn.isConnected && typeof pmReturn.focus === 'function') pmReturn.focus();
+  }
+
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('#pmClose')) { closePerson(); return; }
+    if (e.target.closest('#pmOverlay') && !e.target.closest('.pm')) { closePerson(); return; }
+    const chip = e.target.closest('.person');
+    if (chip) {
+      e.preventDefault();      // the whole card is a link to Luma
+      e.stopPropagation();
+      openPerson(chip);
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && pmOverlay.classList.contains('open')) closePerson();
   });
 
   // people filtering by role/domain
