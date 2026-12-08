@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Coinbase-Adjacent NYC · December 2026</title>
+<title>NYC Signal · AI, Fintech, Digital Assets & TradFi Events</title>
 <style>
   :root {
     --cb-blue: #0052FF;
@@ -493,51 +493,1098 @@
     .card:hover::before { transform: translateX(-110%); }
     .person:hover, .fchip:hover { transform: none; }
   }
+
+  /* ============================================================
+     NYC SIGNAL — editorial redesign, December 2026
+     ============================================================ */
+  :root {
+    --signal: #d7ff5f;
+    --signal-soft: rgba(215, 255, 95, .11);
+    --ai: #a99cff;
+    --fintech: #61dfc2;
+    --digital: #ff9568;
+    --tradfi: #72adff;
+    --cb-blue: var(--signal);
+    --cb-blue-soft: var(--signal-soft);
+    --bg: #0b0e11;
+    --bg-card: #12171b;
+    --bg-card-hover: #171d22;
+    --border: rgba(237, 240, 229, .12);
+    --border-bright: rgba(237, 240, 229, .26);
+    --text: #f2f4eb;
+    --text-dim: #a9b0a8;
+    --text-faint: #737b75;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    --sans: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+
+  body {
+    min-width: 320px;
+    font-family: var(--sans);
+    background:
+      linear-gradient(rgba(255,255,255,.022) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.022) 1px, transparent 1px),
+      var(--bg);
+    background-size: 44px 44px;
+    color: var(--text);
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background:
+      radial-gradient(circle at 12% 4%, rgba(215,255,95,.11), transparent 26rem),
+      radial-gradient(circle at 94% 25%, rgba(169,156,255,.09), transparent 28rem),
+      linear-gradient(180deg, rgba(11,14,17,.2), #0b0e11 68%);
+    pointer-events: none;
+  }
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  .aurora {
+    inset: 0;
+    background: none;
+    animation: none;
+  }
+  .aurora::before {
+    content: "";
+    position: fixed;
+    width: 42rem;
+    height: 42rem;
+    top: -28rem;
+    right: -13rem;
+    border: 1px solid rgba(215,255,95,.18);
+    border-radius: 50%;
+    box-shadow:
+      0 0 0 5rem rgba(215,255,95,.018),
+      0 0 0 10rem rgba(215,255,95,.012);
+  }
+  .wrap {
+    width: min(100% - 40px, 1120px);
+    max-width: none;
+    padding: 24px 0 96px;
+  }
+  .reveal {
+    transform: translateY(18px);
+    transition-duration: .55s;
+  }
+
+  /* masthead + hero */
+  header.hero {
+    margin: 0 0 36px;
+    text-align: left;
+  }
+  .masthead {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 0 0 18px;
+    border-bottom: 1px solid var(--border-bright);
+    color: var(--text-dim);
+    font-size: 11px;
+    font-weight: 750;
+    letter-spacing: .13em;
+    text-transform: uppercase;
+  }
+  .wordmark {
+    color: var(--text);
+    font-size: 14px;
+    letter-spacing: .08em;
+  }
+  .wordmark b {
+    display: inline-grid;
+    place-items: center;
+    min-width: 42px;
+    margin-right: 8px;
+    padding: 5px 7px;
+    color: #11150e;
+    background: var(--signal);
+    border-radius: 2px;
+  }
+  .hero-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(280px, .7fr);
+    gap: clamp(32px, 6vw, 76px);
+    align-items: end;
+    padding: clamp(48px, 8vw, 86px) 0 34px;
+  }
+  .kicker {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+    color: var(--signal);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+  }
+  .kicker::before {
+    content: "";
+    width: 28px;
+    height: 2px;
+    background: var(--signal);
+  }
+  h1 {
+    max-width: 760px;
+    margin: 0;
+    color: var(--text);
+    background: none;
+    font-family: var(--serif);
+    font-size: clamp(46px, 7.2vw, 88px);
+    font-weight: 500;
+    line-height: .94;
+    letter-spacing: -.055em;
+    -webkit-text-fill-color: currentColor;
+    animation: fadeDown .7s .05s cubic-bezier(.22,.61,.36,1) both;
+  }
+  h1 em {
+    color: var(--signal);
+    font-style: italic;
+  }
+  .hero-aside {
+    padding: 18px 0 4px 22px;
+    border-left: 1px solid var(--border-bright);
+  }
+  .hero-aside .sub {
+    max-width: none;
+    margin: 0;
+    color: #c9cec6;
+    font-size: 15px;
+    line-height: 1.7;
+    animation: fadeDown .7s .15s cubic-bezier(.22,.61,.36,1) both;
+  }
+  .hero-aside .sub strong { color: var(--signal); }
+
+  /* track switcher */
+  .track-panel {
+    padding: 22px;
+    background: rgba(18,23,27,.72);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    backdrop-filter: blur(16px);
+  }
+  .track-panel-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 14px;
+  }
+  .track-panel h2 {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+  }
+  .all-rooms {
+    appearance: none;
+    border: 0;
+    padding: 0;
+    color: var(--signal);
+    background: none;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .track-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+  .track-card {
+    appearance: none;
+    min-width: 0;
+    min-height: 88px;
+    padding: 13px;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    background: rgba(255,255,255,.025);
+    color: var(--text);
+    text-align: left;
+    cursor: pointer;
+    transition: transform .18s ease, border-color .18s ease, background .18s ease;
+  }
+  .track-card:hover,
+  .track-card.active {
+    transform: translateY(-2px);
+    border-color: var(--track-color);
+    background: color-mix(in srgb, var(--track-color) 10%, transparent);
+  }
+  .track-card[data-track="ai"] { --track-color: var(--ai); }
+  .track-card[data-track="fintech"] { --track-color: var(--fintech); }
+  .track-card[data-track="digital"] { --track-color: var(--digital); }
+  .track-card[data-track="tradfi"] { --track-color: var(--tradfi); }
+  .track-dot {
+    display: block;
+    width: 8px;
+    height: 8px;
+    margin-bottom: 18px;
+    border-radius: 50%;
+    background: var(--track-color);
+    box-shadow: 0 0 14px color-mix(in srgb, var(--track-color) 55%, transparent);
+  }
+  .track-name {
+    display: block;
+    overflow: hidden;
+    font-size: 13px;
+    font-weight: 760;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .track-count {
+    display: block;
+    margin-top: 2px;
+    color: var(--text-faint);
+    font-size: 10px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+
+  .stats {
+    justify-content: flex-start;
+    gap: 0;
+    margin: 18px 0 0;
+    animation: fadeDown .7s .25s cubic-bezier(.22,.61,.36,1) both;
+  }
+  .stat {
+    min-width: 112px;
+    padding-right: 24px;
+    margin-right: 24px;
+    text-align: left;
+    border-right: 1px solid var(--border);
+  }
+  .stat:last-child { border-right: 0; }
+  .stat .num {
+    color: var(--text);
+    background: none;
+    font-family: var(--serif);
+    font-size: 34px;
+    font-weight: 500;
+    -webkit-text-fill-color: currentColor;
+  }
+  .stat .lbl { color: var(--text-faint); }
+
+  /* role filters */
+  .filterbar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 18px 0 0;
+    padding: 14px 0 0;
+    overflow-x: auto;
+    text-align: left;
+    border-top: 1px solid var(--border);
+    scrollbar-width: none;
+  }
+  .filterbar::-webkit-scrollbar { display: none; }
+  .filterbar .fblabel {
+    flex: 0 0 auto;
+    margin: 0 8px 0 0;
+    color: var(--text-faint);
+  }
+  .fchip {
+    appearance: none;
+    flex: 0 0 auto;
+    min-height: 36px;
+    margin: 0;
+    padding: 8px 13px;
+    border-radius: 2px;
+    background: transparent;
+    font-family: inherit;
+  }
+  .fchip:hover { border-color: var(--signal); }
+  .fchip.active {
+    color: #11150e;
+    background: var(--signal);
+    border-color: var(--signal);
+    box-shadow: none;
+  }
+
+  /* editorial note */
+  .verdict {
+    display: grid;
+    grid-template-columns: 72px minmax(0,1fr);
+    gap: 26px;
+    align-items: center;
+    margin: 34px 0 10px;
+    padding: 28px 30px;
+    border-color: var(--border);
+    border-radius: 4px;
+    background:
+      linear-gradient(120deg, rgba(215,255,95,.10), transparent 58%),
+      var(--bg-card);
+  }
+  .verdict:hover {
+    border-color: rgba(215,255,95,.38);
+    box-shadow: none;
+  }
+  .verdict .icon {
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    color: #11150e;
+    background: var(--signal);
+    box-shadow: none;
+    font-family: var(--serif);
+    font-size: 26px;
+    font-style: italic;
+  }
+  .verdict h2 {
+    margin-bottom: 7px;
+    font-family: var(--serif);
+    font-size: 23px;
+    font-weight: 500;
+  }
+  .verdict p {
+    max-width: 820px;
+    color: #bec4bc;
+    font-size: 14px;
+    line-height: 1.7;
+  }
+  .verdict p strong { color: var(--signal); }
+
+  /* sections */
+  .section-label {
+    gap: 16px;
+    margin: 58px 0 18px;
+  }
+  .section-label h3 {
+    color: var(--text);
+    font-size: 12px;
+    letter-spacing: .15em;
+  }
+  .section-label .line { background: var(--border); }
+  .section-label .count {
+    min-width: 28px;
+    padding: 3px 8px;
+    color: #11150e;
+    background: var(--signal);
+    border-radius: 2px;
+    text-align: center;
+  }
+
+  /* event cards */
+  .card {
+    display: grid;
+    grid-template-columns: 76px minmax(0,1fr);
+    gap: 22px;
+    margin-bottom: 12px;
+    padding: 24px;
+    overflow: visible;
+    border-color: var(--border);
+    border-radius: 4px;
+    background: rgba(18,23,27,.82);
+    backdrop-filter: blur(10px);
+  }
+  .card::before {
+    inset: -1px auto -1px -1px;
+    width: 3px;
+    transform: none;
+    background: linear-gradient(180deg, var(--ai), var(--fintech), var(--digital), var(--tradfi));
+    opacity: .7;
+    transition: width .2s ease, opacity .2s ease;
+  }
+  .card:hover::before { width: 5px; transform: none; opacity: 1; }
+  .card:hover {
+    border-color: var(--border-bright);
+    background: var(--bg-card-hover);
+    box-shadow: 0 18px 60px -38px rgba(0,0,0,.9);
+    transform: translateY(-2px);
+  }
+  .card.track-hidden,
+  .section-label.track-hidden { display: none; }
+  .date-badge {
+    width: 76px;
+    padding: 12px 0;
+    border-color: var(--border);
+    border-radius: 2px;
+    background: #0d1114;
+  }
+  .date-badge .mon { color: var(--signal); }
+  .date-badge .day {
+    font-family: var(--serif);
+    font-size: 31px;
+    font-weight: 500;
+  }
+  .card:hover .date-badge {
+    background: #101519;
+    transform: none;
+  }
+  .card.spotlight .date-badge {
+    color: #10140e;
+    background: var(--signal);
+    border-color: var(--signal);
+    animation: none;
+  }
+  .card.spotlight .date-badge .mon,
+  .card.spotlight .date-badge .dow { color: rgba(16,20,14,.7); }
+  .card.spotlight .date-badge .day { color: #10140e; }
+  .card-title {
+    margin-bottom: 7px;
+    font-family: var(--serif);
+    font-size: clamp(19px, 2.3vw, 25px);
+    font-weight: 500;
+    line-height: 1.15;
+  }
+  .card-title .arrow { color: var(--signal); }
+  .card-meta { color: #b8beb6; }
+  .card-note {
+    max-width: 800px;
+    color: #959e97;
+    line-height: 1.65;
+  }
+  .event-tracks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0 0 12px;
+  }
+  .event-track {
+    --track-color: var(--signal);
+    padding: 3px 7px;
+    border: 1px solid color-mix(in srgb, var(--track-color) 35%, transparent);
+    border-radius: 2px;
+    color: var(--track-color);
+    background: color-mix(in srgb, var(--track-color) 8%, transparent);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+  }
+  .event-track.ai { --track-color: var(--ai); }
+  .event-track.fintech { --track-color: var(--fintech); }
+  .event-track.digital { --track-color: var(--digital); }
+  .event-track.tradfi { --track-color: var(--tradfi); }
+  .tags { margin-top: 14px; }
+  .tag {
+    border-radius: 2px;
+    background: rgba(255,255,255,.035);
+  }
+  .tag.coinbase {
+    color: var(--digital);
+    background: rgba(255,149,104,.08);
+    border-color: rgba(255,149,104,.28);
+  }
+
+  /* people rail */
+  .people {
+    margin-top: 17px;
+    padding-top: 15px;
+  }
+  .people-label {
+    color: var(--signal);
+  }
+  .people-label::before { background: var(--signal); animation: none; }
+  .people-rail {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .person {
+    margin: 0;
+    padding: 5px 12px 5px 5px;
+    border-radius: 3px;
+    background: rgba(255,255,255,.03);
+  }
+  .person:hover {
+    border-color: rgba(215,255,95,.45);
+    background: rgba(215,255,95,.06);
+    transform: translateY(-2px);
+  }
+  .person .avatar,
+  .pm-head .avatar {
+    border-radius: 2px;
+    background: linear-gradient(135deg, #4d6340, #25312c);
+  }
+  .person .avatar img,
+  .pm-head .avatar img { border-radius: 2px; }
+  .person .x { color: var(--signal); }
+  .person .web { color: var(--tradfi); }
+  .ptag { border-radius: 2px; }
+  .ptag.host { color: var(--signal); background: var(--signal-soft); border-color: rgba(215,255,95,.3); }
+
+  /* detail modal */
+  .pm-overlay { background: rgba(3,5,6,.84); backdrop-filter: blur(8px); }
+  .pm {
+    max-width: 620px;
+    border-radius: 5px;
+    background: #11161a;
+  }
+  .pm-close { border-radius: 2px; }
+  .pm-name { font-size: 29px; }
+  .pm-tag, .pm-fact, .pm-links a { border-radius: 2px; }
+  .pm-tag {
+    color: var(--signal);
+    background: var(--signal-soft);
+    border-color: rgba(215,255,95,.25);
+  }
+  .pm-links a {
+    color: var(--signal);
+    background: var(--signal-soft);
+    border-color: rgba(215,255,95,.25);
+  }
+  .pm-links a:hover {
+    border-color: var(--signal);
+    background: rgba(215,255,95,.16);
+  }
+  .pm-ev::before { background: var(--signal); box-shadow: none; }
+
+  /* room index + aggregation */
+  .room-index {
+    margin-top: 12px;
+    padding: 18px;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    background: rgba(10,14,17,.72);
+  }
+  .room-index-top {
+    display: grid;
+    grid-template-columns: minmax(220px, 1.2fr) repeat(5, minmax(112px, .55fr));
+    gap: 8px;
+  }
+  .search-wrap {
+    position: relative;
+  }
+  .search-wrap::before {
+    content: "⌕";
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    z-index: 1;
+    color: var(--signal);
+    font-size: 20px;
+    transform: translateY(-54%);
+    pointer-events: none;
+  }
+  .room-search,
+  .room-select {
+    width: 100%;
+    height: 43px;
+    padding: 0 34px 0 12px;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    color: var(--text);
+    background: #11161a;
+    font: 600 12px/1 var(--sans);
+    outline: none;
+  }
+  .room-search {
+    padding-left: 38px;
+  }
+  .room-search::placeholder {
+    color: var(--text-faint);
+  }
+  .room-search:focus,
+  .room-select:focus {
+    border-color: var(--signal);
+    box-shadow: 0 0 0 2px rgba(215,255,95,.08);
+  }
+  .room-select {
+    appearance: none;
+    background-image:
+      linear-gradient(45deg, transparent 50%, var(--text-faint) 50%),
+      linear-gradient(135deg, var(--text-faint) 50%, transparent 50%);
+    background-position:
+      calc(100% - 15px) 18px,
+      calc(100% - 10px) 18px;
+    background-repeat: no-repeat;
+    background-size: 5px 5px, 5px 5px;
+  }
+  .room-index-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 12px;
+    color: var(--text-faint);
+    font-size: 11px;
+  }
+  .room-results {
+    color: var(--signal);
+    font-weight: 800;
+  }
+  .room-index-meta .sep {
+    width: 1px;
+    height: 13px;
+    background: var(--border);
+  }
+  .clear-filters {
+    appearance: none;
+    margin-left: auto;
+    padding: 0;
+    border: 0;
+    color: var(--text-dim);
+    background: none;
+    font: 700 11px/1 var(--sans);
+    cursor: pointer;
+  }
+  .clear-filters:hover { color: var(--signal); }
+  .aggregation {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    margin-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+  .agg {
+    padding: 13px 14px 0 0;
+  }
+  .agg + .agg {
+    padding-left: 14px;
+    border-left: 1px solid var(--border);
+  }
+  .agg-value {
+    display: block;
+    color: var(--text);
+    font-family: var(--serif);
+    font-size: 22px;
+    line-height: 1;
+  }
+  .agg-label {
+    display: block;
+    margin-top: 5px;
+    color: var(--text-faint);
+    font-size: 9px;
+    font-weight: 750;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+  }
+  .empty-state {
+    display: none;
+    margin: 42px 0;
+    padding: 34px;
+    border: 1px dashed var(--border-bright);
+    color: var(--text-dim);
+    text-align: center;
+  }
+  .empty-state.show { display: block; }
+  .empty-state strong {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--text);
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 500;
+  }
+
+  /* intelligence inside each room */
+  .room-intel {
+    margin-top: 16px;
+    padding: 14px;
+    border: 1px solid rgba(255,255,255,.075);
+    background: rgba(7,10,12,.34);
+  }
+  .room-facts {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0,1fr));
+    gap: 8px;
+  }
+  .room-fact {
+    min-width: 0;
+  }
+  .room-fact-label {
+    display: block;
+    color: var(--text-faint);
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+  }
+  .room-fact-value {
+    display: block;
+    margin-top: 3px;
+    overflow: hidden;
+    color: #d9ddd5;
+    font-size: 11px;
+    font-weight: 650;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .mix-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 13px;
+    color: var(--text-faint);
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+  }
+  .mix-head span:last-child {
+    font-weight: 600;
+    letter-spacing: .03em;
+    text-transform: none;
+  }
+  .mix-bar {
+    display: flex;
+    height: 5px;
+    margin-top: 7px;
+    overflow: hidden;
+    background: rgba(255,255,255,.05);
+  }
+  .mix-segment { min-width: 3px; }
+  .mix-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px 14px;
+    margin-top: 8px;
+  }
+  .mix-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--text-dim);
+    font-size: 9.5px;
+  }
+  .mix-item::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    background: var(--mix-color);
+  }
+
+  @media (max-width: 820px) {
+    .wrap { width: min(100% - 28px, 720px); padding-top: 16px; }
+    .hero-layout {
+      grid-template-columns: 1fr;
+      gap: 26px;
+      padding: 44px 0 28px;
+    }
+    .hero-aside {
+      max-width: 620px;
+      padding: 0;
+      border-left: 0;
+    }
+    .track-grid { grid-template-columns: repeat(2, 1fr); }
+    .track-card { min-height: 78px; }
+    .room-index-top {
+      grid-template-columns: repeat(2, minmax(0,1fr));
+    }
+    .search-wrap { grid-column: 1 / -1; }
+  }
+
+  @media (max-width: 640px) {
+    body { background-size: 30px 30px; }
+    .wrap { width: min(100% - 24px, 580px); padding: 12px 0 64px; }
+    .masthead {
+      align-items: flex-start;
+      font-size: 9px;
+      line-height: 1.5;
+    }
+    .masthead > :last-child { max-width: 130px; text-align: right; }
+    .wordmark { font-size: 12px; }
+    .wordmark b { min-width: 36px; margin-right: 5px; padding: 4px 5px; }
+    .hero-layout { padding: 36px 0 24px; }
+    h1 {
+      font-size: clamp(43px, 14vw, 64px);
+      line-height: .92;
+    }
+    .hero-aside .sub { font-size: 14px; }
+    .track-panel { padding: 14px; }
+    .track-panel-head { margin-bottom: 10px; }
+    .track-grid { gap: 6px; }
+    .track-card {
+      min-height: 68px;
+      padding: 10px;
+    }
+    .track-dot { width: 6px; height: 6px; margin-bottom: 11px; }
+    .track-name { font-size: 12px; }
+    .track-count { font-size: 8px; }
+    .stats { margin-top: 14px; }
+    .stat {
+      min-width: 0;
+      flex: 1;
+      padding-right: 12px;
+      margin-right: 12px;
+    }
+    .stat .num { font-size: 27px; }
+    .stat .lbl { font-size: 8.5px; letter-spacing: .08em; }
+    .filterbar {
+      margin-right: -12px;
+      padding-right: 12px;
+    }
+    .filterbar .fblabel { display: none; }
+    .fchip { min-height: 38px; padding: 9px 13px; font-size: 11.5px; }
+    .room-index { padding: 12px; }
+    .room-index-top {
+      display: flex;
+      gap: 7px;
+      margin-right: -12px;
+      padding-right: 12px;
+      overflow-x: auto;
+      scroll-snap-type: x proximity;
+      scrollbar-width: none;
+    }
+    .room-index-top::-webkit-scrollbar { display: none; }
+    .search-wrap {
+      flex: 0 0 min(78vw, 280px);
+      grid-column: auto;
+      scroll-snap-align: start;
+    }
+    .room-select {
+      flex: 0 0 142px;
+      scroll-snap-align: start;
+    }
+    .room-index-meta {
+      flex-wrap: wrap;
+      line-height: 1.4;
+    }
+    .clear-filters { margin-left: 0; }
+    .aggregation { grid-template-columns: repeat(3, minmax(0,1fr)); }
+    .agg { padding-right: 7px; }
+    .agg + .agg { padding-left: 8px; }
+    .agg-value { font-size: 18px; }
+    .agg-label { font-size: 7.5px; }
+    .verdict {
+      grid-template-columns: 40px minmax(0,1fr);
+      gap: 14px;
+      padding: 19px 17px;
+    }
+    .verdict .icon {
+      width: 38px;
+      height: 38px;
+      font-size: 19px;
+    }
+    .verdict h2 { font-size: 19px; }
+    .verdict p { font-size: 13px; line-height: 1.6; }
+    .section-label {
+      flex-wrap: nowrap;
+      margin: 42px 0 14px;
+    }
+    .section-label h3 {
+      flex: 0 1 auto;
+      white-space: normal;
+      font-size: 10px;
+    }
+    .section-label .line { min-width: 16px; }
+    .card {
+      grid-template-columns: 54px minmax(0,1fr);
+      gap: 13px;
+      padding: 16px 13px;
+    }
+    .date-badge {
+      width: 54px;
+      padding: 9px 0;
+    }
+    .date-badge .day { font-size: 24px; }
+    .date-badge .mon, .date-badge .dow { font-size: 8.5px; }
+    .card-title { font-size: 19px; }
+    .card-meta { font-size: 11.5px; line-height: 1.6; }
+    .card-note { font-size: 12.5px; }
+    .event-tracks { margin-bottom: 10px; }
+    .tags { gap: 5px; }
+    .tag { padding: 3px 7px; font-size: 9.5px; }
+    .people {
+      grid-column: 1 / -1;
+      margin: 4px -2px 0;
+    }
+    .room-intel {
+      grid-column: 1 / -1;
+      margin: 13px 0 0;
+      padding: 11px;
+    }
+    .room-facts {
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap: 10px;
+    }
+    .room-fact-value { white-space: normal; }
+    .people-label {
+      margin-bottom: 8px;
+      font-size: 9px;
+    }
+    .people-rail {
+      flex-wrap: nowrap;
+      gap: 8px;
+      margin-right: -13px;
+      padding-right: 13px;
+      overflow-x: auto;
+      scroll-snap-type: x proximity;
+      scrollbar-width: none;
+    }
+    .people-rail::-webkit-scrollbar { display: none; }
+    .person {
+      display: flex;
+      flex: 0 0 min(78vw, 270px);
+      width: auto;
+      margin: 0;
+      overflow: hidden;
+      scroll-snap-align: start;
+      border-radius: 3px;
+    }
+    .person .who { min-width: 0; }
+    .person .name,
+    .person .role {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .person .x, .person .web {
+      display: none;
+    }
+    .pm { border-radius: 8px 8px 0 0; }
+  }
+
+  @media (max-width: 380px) {
+    .wrap { width: calc(100% - 18px); }
+    h1 { font-size: 41px; }
+    .track-name { font-size: 11px; }
+    .card { grid-template-columns: 48px minmax(0,1fr); gap: 10px; padding: 14px 10px; }
+    .date-badge { width: 48px; }
+  }
 </style>
 </head>
 <body>
 <div class="aurora"></div>
 <div class="wrap">
 
-  <header>
-    <div class="eyebrow"><span class="dot"></span>Curated · Dec 4, 2026</div>
-    <h1>Coinbase-Adjacent Events<br>in New York</h1>
-    <p class="sub">Benchmarked against the two rooms you care about: the <strong>Prediction Markets Afterparty</strong> and the <strong>Tribeca × Base Global Finance Forum</strong>. The short answer: <strong>nothing Coinbase-branded in NY right now</strong> — Coinbase's presence runs through Base. Here's the honest map: the events, the rooms inside them, and the people worth knowing — hosts and featured guests, categorized.</p>
-    <div class="stats">
-      <div class="stat"><div class="num" data-count="10">0</div><div class="lbl">Upcoming</div></div>
-      <div class="stat"><div class="num" data-count="4">0</div><div class="lbl">Predict week</div></div>
-      <div class="stat"><div class="num" data-count="38">0</div><div class="lbl">Key people</div></div>
+  <header class="hero">
+    <div class="masthead">
+      <div class="wordmark"><b>NYC</b>Signal</div>
+      <div>Independent field guide · December 2026</div>
     </div>
-    <div class="filterbar" id="filterbar">
-      <div class="fblabel">Filter the people</div>
-      <span class="fchip active" data-f="all">All<span class="n"></span></span>
-      <span class="fchip" data-f="host">Hosts<span class="n"></span></span>
-      <span class="fchip" data-f="investor">Investors<span class="n"></span></span>
-      <span class="fchip" data-f="founder">Founders<span class="n"></span></span>
-      <span class="fchip" data-f="media">Media<span class="n"></span></span>
-      <span class="fchip" data-f="finance">Finance<span class="n"></span></span>
-      <span class="fchip" data-f="builder">Builders<span class="n"></span></span>
-      <span class="fchip" data-f="ops">Ops &amp; teams<span class="n"></span></span>
+
+    <div class="hero-layout">
+      <div class="hero-copy">
+        <div class="kicker">Rooms shaping the next economy</div>
+        <h1>Where New York’s <em>next markets</em> meet.</h1>
+      </div>
+      <div class="hero-aside">
+        <p class="sub">A curated map of the city’s highest-signal rooms across <strong>AI, fintech, digital assets and traditional finance</strong> — with the people, context and crossover that make each room matter.</p>
+        <div class="stats">
+          <div class="stat"><div class="num" data-count="10">0</div><div class="lbl">Rooms mapped</div></div>
+          <div class="stat"><div class="num" data-count="4">0</div><div class="lbl">Market tracks</div></div>
+          <div class="stat"><div class="num" data-count="38">0</div><div class="lbl">People to know</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="track-panel">
+      <div class="track-panel-head">
+        <h2>Choose your signal</h2>
+        <button class="all-rooms" id="allRooms" type="button">View all rooms</button>
+      </div>
+      <div class="track-grid" role="group" aria-label="Filter events by market track">
+        <button class="track-card" type="button" data-track="ai"><span class="track-dot"></span><span class="track-name">AI</span><span class="track-count">2 rooms</span></button>
+        <button class="track-card" type="button" data-track="fintech"><span class="track-dot"></span><span class="track-name">Fintech</span><span class="track-count">7 rooms</span></button>
+        <button class="track-card" type="button" data-track="digital"><span class="track-dot"></span><span class="track-name">Digital assets</span><span class="track-count">10 rooms</span></button>
+        <button class="track-card" type="button" data-track="tradfi"><span class="track-dot"></span><span class="track-name">TradFi</span><span class="track-count">6 rooms</span></button>
+      </div>
+    </div>
+
+    <div class="room-index" role="group" aria-label="Room index filters">
+      <div class="room-index-top">
+        <label class="search-wrap">
+          <span class="sr-only">Search events and people</span>
+          <input class="room-search" id="roomSearch" type="search" placeholder="Search rooms, firms or people…" autocomplete="off">
+        </label>
+        <select class="room-select" id="areaFilter" aria-label="Filter by New York area">
+          <option value="all">All NYC areas</option>
+          <option value="nomad">NoMad / Flatiron</option>
+          <option value="midtown-east">Midtown East</option>
+          <option value="greenwich-village">Greenwich Village</option>
+          <option value="times-square">Times Square</option>
+          <option value="west-side">West Side</option>
+          <option value="manhattan">Manhattan</option>
+          <option value="virtual">Virtual</option>
+        </select>
+        <select class="room-select" id="seniorityFilter" aria-label="Filter by room seniority">
+          <option value="all">All seniority</option>
+          <option value="executive">Executive-heavy</option>
+          <option value="senior">Senior operators</option>
+          <option value="mixed">Mixed seniority</option>
+          <option value="emerging">Emerging talent</option>
+        </select>
+        <select class="room-select" id="formatFilter" aria-label="Filter by event format">
+          <option value="all">All formats</option>
+          <option value="forum">Forum</option>
+          <option value="mixer">Mixer</option>
+          <option value="party">Party / social</option>
+          <option value="masterclass">Masterclass</option>
+          <option value="dinner">Dinner</option>
+          <option value="drinks">Drinks</option>
+          <option value="popup">Pop-up</option>
+        </select>
+        <select class="room-select" id="accessFilter" aria-label="Filter by access">
+          <option value="all">All access</option>
+          <option value="open">Open</option>
+          <option value="approval">Approval required</option>
+          <option value="waitlist">Waitlist</option>
+          <option value="closed">Closed</option>
+          <option value="past">Past reference</option>
+        </select>
+        <select class="room-select" id="sizeFilter" aria-label="Filter by room size">
+          <option value="all">All room sizes</option>
+          <option value="intimate">Intimate · under 30</option>
+          <option value="focused">Focused · 30–150</option>
+          <option value="large">Large · 150+</option>
+          <option value="unknown">Undisclosed</option>
+        </select>
+      </div>
+      <div class="room-index-meta">
+        <span class="room-results" id="roomResults">10 rooms</span>
+        <span class="sep"></span>
+        <span>Filters combine across every dimension</span>
+        <button class="clear-filters" id="clearFilters" type="button">Reset index</button>
+      </div>
+      <div class="aggregation" role="group" aria-label="Visible room aggregation">
+        <div class="agg"><span class="agg-value" id="visibleRooms">10</span><span class="agg-label">Visible rooms</span></div>
+        <div class="agg"><span class="agg-value" id="crossRooms">6</span><span class="agg-label">3+ sector rooms</span></div>
+        <div class="agg"><span class="agg-value" id="seniorRooms">7</span><span class="agg-label">Senior+ rooms</span></div>
+      </div>
+    </div>
+
+    <div class="filterbar" id="filterbar" role="group" aria-label="Filter people by role">
+      <div class="fblabel">People in the rooms</div>
+      <button class="fchip active" type="button" data-f="all">All<span class="n"></span></button>
+      <button class="fchip" type="button" data-f="host">Hosts<span class="n"></span></button>
+      <button class="fchip" type="button" data-f="investor">Investors<span class="n"></span></button>
+      <button class="fchip" type="button" data-f="founder">Founders<span class="n"></span></button>
+      <button class="fchip" type="button" data-f="media">Media<span class="n"></span></button>
+      <button class="fchip" type="button" data-f="finance">Finance<span class="n"></span></button>
+      <button class="fchip" type="button" data-f="builder">Builders<span class="n"></span></button>
+      <button class="fchip" type="button" data-f="ops">Operators<span class="n"></span></button>
     </div>
   </header>
 
   <div class="verdict reveal">
     <div class="icon">i</div>
     <div>
-      <h2>The Coinbase angle</h2>
-      <p>Coinbase's prediction markets are <strong>powered by Kalshi</strong> (nationwide since January), and on Dec 2 news broke that Coinbase filed to launch <strong>its own prediction-market contracts</strong> (BTC, BNB, SOL, HYPE). Coinbase's NY event presence runs through <strong>Base</strong>: the <strong>Tribeca × Base forum</strong> (Nov 19) was the last one, hosted by Base's own events lead. Predict 2026 week (Dec 7–9) is the industry's moment — Kalshi's leadership is speaking. Following <strong>Base Community Events</strong> and <strong>Coinbase Events</strong> on Luma is how you catch the next one.</p>
+      <h2>Read the crossover, not the logo.</h2>
+      <p>The strongest rooms rarely fit one category. An AI founder meets allocators at a crypto event; a bank meets stablecoin infrastructure over drinks; financial reporters shape the narrative around both. Use the four market tracks to move across the map, then filter the people inside each room. <strong>Coinbase is one node in the network, not the frame.</strong></p>
     </div>
   </div>
 
-  <!-- ============ THE REFERENCES ============ -->
-  <div class="section-label reveal"><h3>The references</h3><div class="line"></div><span class="count">1</span></div>
+  <div class="empty-state" id="emptyState">
+    <strong>No rooms match that combination.</strong>
+    Try widening the area, seniority, format or access filters.
+  </div>
 
-  <div class="card reveal">
+  <!-- ============ THE REFERENCES ============ -->
+  <div class="section-label reveal"><h3>The benchmark</h3><div class="line"></div><span class="count">1</span></div>
+
+  <div class="card reveal" data-track="fintech digital tradfi"
+       data-area="nomad" data-area-label="NoMad / Flatiron"
+       data-seniority="executive" data-seniority-label="Executive-heavy"
+       data-format="forum" data-format-label="Forum"
+       data-access="past" data-access-label="Past reference"
+       data-size="focused" data-size-label="80–140 expected"
+       data-mix="TradFi:45,Digital assets:35,Fintech:20">
     <div class="date-badge"><div class="mon">Nov</div><div class="day">19</div><div class="dow">Thu</div></div>
     <div class="card-body">
       <div class="card-title">Tribeca × Base: Global Finance Forum</div>
       <div class="card-meta">Tribeca × Base Community Events<span class="sep">·</span>One Madison Ave<span class="sep">·</span>Held Nov 19</div>
-      <div class="card-note">The benchmark for "Coinbase-related in NY": <strong>Tribeca</strong>, the 24/7 tokenized-stock exchange built on Base, co-hosting with the <strong>Base community</strong> — Base is Coinbase's chain. Nothing like it is currently scheduled for December; these are the people who run it when it happens.</div>
+      <div class="card-note">The benchmark for cross-market convening in New York: <strong>Tribeca</strong>, a 24/7 tokenized-stock exchange, brought the Base ecosystem into the same room as institutional market structure. These are the people who make that crossover happen.</div>
       <div class="tags"><span class="tag coinbase">Base ecosystem</span><span class="tag">Tokenized finance</span><span class="tag red">Past event</span></div>
       <div class="people">
         <div class="people-label">Connect with</div>
@@ -548,9 +1595,16 @@
   </div>
 
   <!-- ============ PREDICT WEEK ============ -->
-  <div class="section-label reveal"><h3>Same week, same vibe</h3><div class="line"></div><span class="count">3</span></div>
+  <div class="section-label reveal"><h3>This week · capital &amp; markets</h3><div class="line"></div><span class="count">3</span></div>
 
-  <a class="card reveal" href="https://luma.com/CryptoMondaysWallStreetHoliday26" target="_blank" rel="noopener">
+  <a class="card reveal" data-track="digital tradfi"
+     data-area="midtown-east" data-area-label="Midtown East"
+     data-seniority="senior" data-seniority-label="Senior operators"
+     data-format="party" data-format-label="Party / social"
+     data-access="waitlist" data-access-label="Waitlist"
+     data-size="large" data-size-label="150+ expected"
+     data-mix="Digital assets:45,TradFi:35,Fintech:20"
+     href="https://luma.com/CryptoMondaysWallStreetHoliday26" target="_blank" rel="noopener">
     <div class="date-badge"><div class="mon">Dec</div><div class="day">7</div><div class="dow">Mon</div></div>
     <div class="card-body">
       <div class="card-title">CMWallStreet × Etherealize × World.inc Holiday Party <span class="arrow">→</span></div>
@@ -565,7 +1619,14 @@
     </div>
   </a>
 
-  <a class="card reveal" href="https://luma.com/newyorkdecember" target="_blank" rel="noopener">
+  <a class="card reveal" data-track="fintech digital"
+     data-area="greenwich-village" data-area-label="Greenwich Village"
+     data-seniority="mixed" data-seniority-label="Mixed seniority"
+     data-format="mixer" data-format-label="Mixer"
+     data-access="approval" data-access-label="Approval required"
+     data-size="focused" data-size-label="115 registered"
+     data-mix="Digital assets:45,Fintech:35,TradFi:20"
+     href="https://luma.com/newyorkdecember" target="_blank" rel="noopener">
     <div class="date-badge"><div class="mon">Dec</div><div class="day">8</div><div class="dow">Tue</div></div>
     <div class="card-body">
       <div class="card-title">Assets &amp; Access NYC @ Pubkey <span class="arrow">→</span></div>
@@ -585,7 +1646,14 @@
     </div>
   </a>
 
-  <a class="card reveal" href="https://luma.com/recon" target="_blank" rel="noopener">
+  <a class="card reveal" data-track="ai digital tradfi"
+     data-area="times-square" data-area-label="Times Square"
+     data-seniority="mixed" data-seniority-label="Mixed seniority"
+     data-format="party" data-format-label="Party / social"
+     data-access="open" data-access-label="Open"
+     data-size="large" data-size-label="221 registered"
+     data-mix="Digital assets:45,AI:25,TradFi:20,Fintech:10"
+     href="https://luma.com/recon" target="_blank" rel="noopener">
     <div class="date-badge"><div class="mon">Dec</div><div class="day">9</div><div class="dow">Wed</div></div>
     <div class="card-body">
       <div class="card-title">ReCON — Coinspiracy II <span class="arrow">→</span></div>
@@ -605,9 +1673,16 @@
   </a>
 
   <!-- ============ COINBASE-ADJACENT ============ -->
-  <div class="section-label reveal"><h3>Closest to Coinbase</h3><div class="line"></div><span class="count">1</span></div>
+  <div class="section-label reveal"><h3>The build layer</h3><div class="line"></div><span class="count">1</span></div>
 
-  <a class="card reveal" href="https://luma.com/LinkLabCRE" target="_blank" rel="noopener">
+  <a class="card reveal" data-track="ai fintech digital"
+     data-area="virtual" data-area-label="Virtual"
+     data-seniority="senior" data-seniority-label="Senior builders"
+     data-format="masterclass" data-format-label="Masterclass"
+     data-access="closed" data-access-label="Registration closed"
+     data-size="focused" data-size-label="30–100 expected"
+     data-mix="AI:45,Fintech:30,Digital assets:25"
+     href="https://luma.com/LinkLabCRE" target="_blank" rel="noopener">
     <div class="date-badge"><div class="mon">Dec</div><div class="day">16</div><div class="dow">Wed</div></div>
     <div class="card-body">
       <div class="card-title">LinkLab Masterclass: Chainlink CRE × x402 <span class="arrow">→</span></div>
@@ -622,9 +1697,16 @@
   </a>
 
   <!-- ============ WALL STREET & INSTITUTIONAL ============ -->
-  <div class="section-label reveal"><h3>Wall Street &amp; institutional finance</h3><div class="line"></div><span class="count">3</span></div>
+  <div class="section-label reveal"><h3>Institutional crossover</h3><div class="line"></div><span class="count">3</span></div>
 
-  <a class="card reveal" href="https://luma.com/rfx0k115" target="_blank" rel="noopener">
+  <a class="card reveal" data-track="fintech digital tradfi"
+     data-area="nomad" data-area-label="NoMad"
+     data-seniority="senior" data-seniority-label="Senior operators"
+     data-format="drinks" data-format-label="After hours"
+     data-access="approval" data-access-label="Approval required"
+     data-size="focused" data-size-label="80–140 expected"
+     data-mix="Digital assets:40,TradFi:35,Fintech:25"
+     href="https://luma.com/rfx0k115" target="_blank" rel="noopener">
     <div class="date-badge"><div class="mon">Dec</div><div class="day">10</div><div class="dow">Thu</div></div>
     <div class="card-body">
       <div class="card-title">Onchain Intelligence: After Hours <span class="arrow">→</span></div>
@@ -638,7 +1720,14 @@
     </div>
   </a>
 
-  <a class="card reveal" href="https://luma.com/hfcbt7ox" target="_blank" rel="noopener">
+  <a class="card reveal" data-track="fintech digital tradfi"
+     data-area="midtown-east" data-area-label="Midtown East"
+     data-seniority="executive" data-seniority-label="Executive / media"
+     data-format="dinner" data-format-label="Dinner"
+     data-access="approval" data-access-label="Curated access"
+     data-size="intimate" data-size-label="8 seats"
+     data-mix="TradFi:45,Digital assets:30,Fintech:25"
+     href="https://luma.com/hfcbt7ox" target="_blank" rel="noopener">
     <div class="date-badge"><div class="mon">Dec</div><div class="day">14</div><div class="dow">Mon</div></div>
     <div class="card-body">
       <div class="card-title">2026 Media Dinner: Holiday Gathering for the Financial Press <span class="arrow">→</span></div>
@@ -659,7 +1748,14 @@
     </div>
   </a>
 
-  <a class="card reveal" href="https://luma.com/5oslj8tz" target="_blank" rel="noopener">
+  <a class="card reveal" data-track="fintech digital tradfi"
+     data-area="manhattan" data-area-label="Manhattan"
+     data-seniority="executive" data-seniority-label="Executive-heavy"
+     data-format="drinks" data-format-label="Drinks"
+     data-access="approval" data-access-label="Approval required"
+     data-size="focused" data-size-label="60–120 expected"
+     data-mix="Fintech:40,Digital assets:35,TradFi:25"
+     href="https://luma.com/5oslj8tz" target="_blank" rel="noopener">
     <div class="date-badge"><div class="mon">Dec</div><div class="day">17</div><div class="dow">Thu</div></div>
     <div class="card-body">
       <div class="card-title">Dollars over Drinks — Augustus × StableDash × Variant <span class="arrow">→</span></div>
@@ -675,9 +1771,16 @@
   </a>
 
   <!-- ============ ALSO WORTH IT ============ -->
-  <div class="section-label reveal"><h3>Also worth it this month</h3><div class="line"></div><span class="count">2</span></div>
+  <div class="section-label reveal"><h3>Community &amp; culture</h3><div class="line"></div><span class="count">2</span></div>
 
-  <a class="card reveal" href="https://luma.com/cryptochrismukkuh" target="_blank" rel="noopener">
+  <a class="card reveal" data-track="digital"
+     data-area="west-side" data-area-label="West Side"
+     data-seniority="mixed" data-seniority-label="Mixed seniority"
+     data-format="party" data-format-label="Party / social"
+     data-access="approval" data-access-label="Approval required"
+     data-size="large" data-size-label="150+ expected"
+     data-mix="Digital assets:70,Fintech:20,AI:10"
+     href="https://luma.com/cryptochrismukkuh" target="_blank" rel="noopener">
     <div class="date-badge"><div class="mon">Dec</div><div class="day">14</div><div class="dow">Mon</div></div>
     <div class="card-body">
       <div class="card-title">Crypto Chrismukkuh <span class="arrow">→</span></div>
@@ -692,7 +1795,14 @@
     </div>
   </a>
 
-  <a class="card reveal" href="https://luma.com/v5d1arbu" target="_blank" rel="noopener">
+  <a class="card reveal" data-track="fintech digital"
+     data-area="greenwich-village" data-area-label="Greenwich Village"
+     data-seniority="emerging" data-seniority-label="Emerging + operators"
+     data-format="popup" data-format-label="Pop-up"
+     data-access="open" data-access-label="Open"
+     data-size="focused" data-size-label="107 registered"
+     data-mix="Digital assets:60,Fintech:25,AI:15"
+     href="https://luma.com/v5d1arbu" target="_blank" rel="noopener">
     <div class="date-badge"><div class="mon">Dec</div><div class="day">18</div><div class="dow">Fri</div></div>
     <div class="card-body">
       <div class="card-title">NYC PubKey Privacy Pop-up <span class="arrow">→</span></div>
@@ -714,7 +1824,7 @@
 </div>
 
 <!-- ============ person detail ============ -->
-<div class="pm-overlay" id="pmOverlay" aria-hidden="true">
+<div class="pm-overlay" id="pmOverlay" aria-hidden="true" inert>
   <div class="pm" role="dialog" aria-modal="true" aria-labelledby="pmName">
     <button class="pm-close" id="pmClose" type="button" aria-label="Close details">✕</button>
     <div class="pm-head">
@@ -742,6 +1852,98 @@
 </div>
 
 <script>
+  // Market-track labels and compact, swipeable people rails.
+  const TRACK_LABELS = {
+    ai: 'AI',
+    fintech: 'Fintech',
+    digital: 'Digital assets',
+    tradfi: 'TradFi'
+  };
+  const MIX_COLORS = {
+    'AI': 'var(--ai)',
+    'Fintech': 'var(--fintech)',
+    'Digital assets': 'var(--digital)',
+    'TradFi': 'var(--tradfi)'
+  };
+
+  document.querySelectorAll('.card[data-track]').forEach(card => {
+    const body = card.querySelector('.card-body');
+    const title = card.querySelector('.card-title');
+    if (!body || !title) return;
+    const tracks = document.createElement('div');
+    tracks.className = 'event-tracks';
+    for (const key of card.dataset.track.split(/\s+/).filter(Boolean)) {
+      const label = document.createElement('span');
+      label.className = `event-track ${key}`;
+      label.textContent = TRACK_LABELS[key] || key;
+      tracks.appendChild(label);
+    }
+    body.insertBefore(tracks, title);
+
+    const intel = document.createElement('div');
+    intel.className = 'room-intel';
+    const facts = [
+      ['Area', card.dataset.areaLabel],
+      ['Format', card.dataset.formatLabel],
+      ['Seniority', card.dataset.seniorityLabel],
+      ['Access', card.dataset.accessLabel]
+    ];
+    const factGrid = document.createElement('div');
+    factGrid.className = 'room-facts';
+    for (const [label, value] of facts) {
+      const fact = document.createElement('div');
+      fact.className = 'room-fact';
+      fact.innerHTML = `<span class="room-fact-label">${label}</span><span class="room-fact-value">${value || 'Undisclosed'}</span>`;
+      factGrid.appendChild(fact);
+    }
+    intel.appendChild(factGrid);
+
+    const mixHead = document.createElement('div');
+    mixHead.className = 'mix-head';
+    mixHead.innerHTML = `<span>Estimated industry mix</span><span>${card.dataset.sizeLabel || 'Size undisclosed'} · directional</span>`;
+    intel.appendChild(mixHead);
+
+    const mixBar = document.createElement('div');
+    mixBar.className = 'mix-bar';
+    const mixLegend = document.createElement('div');
+    mixLegend.className = 'mix-legend';
+    for (const part of (card.dataset.mix || '').split(',').filter(Boolean)) {
+      const splitAt = part.lastIndexOf(':');
+      const name = part.slice(0, splitAt);
+      const value = Number(part.slice(splitAt + 1)) || 0;
+      const color = MIX_COLORS[name] || 'var(--signal)';
+      const segment = document.createElement('span');
+      segment.className = 'mix-segment';
+      segment.style.width = `${value}%`;
+      segment.style.background = color;
+      segment.title = `${name}: ${value}%`;
+      mixBar.appendChild(segment);
+      const legend = document.createElement('span');
+      legend.className = 'mix-item';
+      legend.style.setProperty('--mix-color', color);
+      legend.textContent = `${name} ${value}%`;
+      mixLegend.appendChild(legend);
+    }
+    intel.append(mixBar, mixLegend);
+    const peopleBlock = body.querySelector('.people');
+    body.insertBefore(intel, peopleBlock || null);
+  });
+
+  document.querySelectorAll('.people').forEach(block => {
+    const people = [...block.children].filter(el => el.classList.contains('person'));
+    if (!people.length) return;
+    const rail = document.createElement('div');
+    rail.className = 'people-rail';
+    people[0].before(rail);
+    people.forEach(person => {
+      person.tabIndex = 0;
+      person.setAttribute('role', 'button');
+      const name = person.querySelector('.name')?.textContent?.trim() || 'person';
+      person.setAttribute('aria-label', `Open profile for ${name}`);
+      rail.appendChild(person);
+    });
+  });
+
   // staggered scroll reveal
   const els = [...document.querySelectorAll('.reveal')];
   els.forEach((el, i) => el.style.transitionDelay = `${Math.min(i * 60, 360)}ms`);
@@ -940,6 +2142,7 @@
     pm.events.parentElement.style.display = events.length ? '' : 'none';
 
     pmReturn = el;
+    pmOverlay.removeAttribute('inert');
     pmOverlay.classList.add('open');
     pmOverlay.setAttribute('aria-hidden', 'false');
     document.body.classList.add('pm-lock');
@@ -950,6 +2153,7 @@
   function closePerson() {
     pmOverlay.classList.remove('open');
     pmOverlay.setAttribute('aria-hidden', 'true');
+    pmOverlay.setAttribute('inert', '');
     document.body.classList.remove('pm-lock');
     if (pmReturn && pmReturn.isConnected && typeof pmReturn.focus === 'function') pmReturn.focus();
   }
@@ -967,7 +2171,102 @@
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && pmOverlay.classList.contains('open')) closePerson();
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('person')) {
+      e.preventDefault();
+      openPerson(e.target);
+    }
   });
+
+  // Multi-axis room filtering and aggregation.
+  const eventCards = [...document.querySelectorAll('.card[data-track]')];
+  const trackCards = [...document.querySelectorAll('.track-card[data-track]')];
+  const allRooms = document.getElementById('allRooms');
+  const roomSearch = document.getElementById('roomSearch');
+  const areaFilter = document.getElementById('areaFilter');
+  const seniorityFilter = document.getElementById('seniorityFilter');
+  const formatFilter = document.getElementById('formatFilter');
+  const accessFilter = document.getElementById('accessFilter');
+  const sizeFilter = document.getElementById('sizeFilter');
+  const clearFilters = document.getElementById('clearFilters');
+  const roomResults = document.getElementById('roomResults');
+  const visibleRooms = document.getElementById('visibleRooms');
+  const crossRooms = document.getElementById('crossRooms');
+  const seniorRooms = document.getElementById('seniorRooms');
+  const emptyState = document.getElementById('emptyState');
+  let activeTrack = 'all';
+
+  function refreshSectionVisibility() {
+    document.querySelectorAll('.section-label').forEach(label => {
+      let node = label.nextElementSibling;
+      let hasVisibleCard = false;
+      while (node && !node.classList.contains('section-label')) {
+        if (node.classList.contains('card') && !node.classList.contains('track-hidden')) {
+          hasVisibleCard = true;
+          break;
+        }
+        node = node.nextElementSibling;
+      }
+      label.classList.toggle('track-hidden', !hasVisibleCard);
+    });
+  }
+
+  function applyRoomFilters() {
+    const query = roomSearch.value.trim().toLowerCase();
+    const filters = {
+      area: areaFilter.value,
+      seniority: seniorityFilter.value,
+      format: formatFilter.value,
+      access: accessFilter.value,
+      size: sizeFilter.value
+    };
+    let visible = 0;
+    let crossover = 0;
+    let senior = 0;
+    eventCards.forEach(card => {
+      const tracks = card.dataset.track.split(/\s+/);
+      const matchesTrack = activeTrack === 'all' || tracks.includes(activeTrack);
+      const matchesQuery = !query || card.textContent.toLowerCase().includes(query);
+      const matchesFacets = Object.entries(filters).every(([key, value]) =>
+        value === 'all' || card.dataset[key] === value
+      );
+      const show = matchesTrack && matchesQuery && matchesFacets;
+      card.classList.toggle('track-hidden', !show);
+      if (show) {
+        visible++;
+        if (tracks.length >= 3) crossover++;
+        if (['executive', 'senior'].includes(card.dataset.seniority)) senior++;
+      }
+    });
+    trackCards.forEach(card => {
+      const active = card.dataset.track === activeTrack;
+      card.classList.toggle('active', active);
+      card.setAttribute('aria-pressed', String(active));
+    });
+    roomResults.textContent = `${visible} ${visible === 1 ? 'room' : 'rooms'}`;
+    visibleRooms.textContent = visible;
+    crossRooms.textContent = crossover;
+    seniorRooms.textContent = senior;
+    emptyState.classList.toggle('show', visible === 0);
+    refreshSectionVisibility();
+  }
+
+  function applyTrack(track = 'all') {
+    activeTrack = track;
+    applyRoomFilters();
+  }
+
+  trackCards.forEach(card => card.addEventListener('click', () => applyTrack(card.dataset.track)));
+  allRooms.addEventListener('click', () => applyTrack('all'));
+  roomSearch.addEventListener('input', applyRoomFilters);
+  [areaFilter, seniorityFilter, formatFilter, accessFilter, sizeFilter]
+    .forEach(filter => filter.addEventListener('change', applyRoomFilters));
+  clearFilters.addEventListener('click', () => {
+    roomSearch.value = '';
+    [areaFilter, seniorityFilter, formatFilter, accessFilter, sizeFilter]
+      .forEach(filter => { filter.value = 'all'; });
+    applyTrack('all');
+  });
+  applyRoomFilters();
 
   // people filtering by role/domain
   const persons = [...document.querySelectorAll('.person')];
