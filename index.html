@@ -31,12 +31,14 @@
     .lede { max-width:660px; color:#3f4858; font-size:clamp(.95rem,1.6vw,1.1rem) }
     .stamp { display:inline-flex; gap:7px; align-items:center; margin-top:14px; padding:7px 11px; border:1px solid rgba(255,255,255,.9); border-radius:999px; background:var(--glass); box-shadow:inset 0 1px rgba(255,255,255,.8); color:#304876; font-size:.79rem; font-weight:700; backdrop-filter:blur(14px) saturate(135%) }
     .stamp::before { content:""; width:7px; height:7px; border-radius:50%; background:#18a273 }
+    .hero-index { display:none }
     .metrics { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-top:26px }
     .metric { padding:14px; background:var(--glass); border:1px solid var(--line); border-radius:14px; box-shadow:inset 0 1px rgba(255,255,255,.8),0 8px 20px rgba(45,73,130,.06); backdrop-filter:blur(16px) saturate(135%) }
     .metric b { display:block; font-size:1.35rem; letter-spacing:-.03em }
     .metric span { color:var(--muted); font-size:.79rem }
     .tools { position:sticky; top:0; z-index:10; background:rgba(238,242,249,.7); backdrop-filter:blur(20px) saturate(150%); border-bottom:1px solid rgba(255,255,255,.75); box-shadow:0 9px 26px rgba(36,59,108,.07) }
     .tools-in { padding:11px 0; display:grid; gap:10px }
+    .filter-intro { display:none }
     .search-row { display:flex; gap:8px }
     .search { flex:1; border:1px solid rgba(161,180,219,.72); border-radius:11px; padding:10px 12px; background:rgba(255,255,255,.76); color:var(--ink); box-shadow:inset 0 1px rgba(255,255,255,.85) }
     select { border:1px solid rgba(161,180,219,.72); border-radius:11px; padding:9px 32px 9px 11px; background:rgba(255,255,255,.76); box-shadow:inset 0 1px rgba(255,255,255,.85) }
@@ -183,16 +185,24 @@
     }
     @media (max-width:640px) {
       .wrap { width:min(100% - 22px,1180px) }
-      header { padding:28px 0 20px; background:linear-gradient(145deg,rgba(255,255,255,.52),rgba(255,255,255,.06)) }
-      header::after { right:-110px; top:-116px; width:310px; box-shadow:0 0 0 34px rgba(255,255,255,.08),0 0 0 68px rgba(255,255,255,.05) }
-      h1 { max-width:350px; font-size:clamp(2rem,10vw,2.55rem); letter-spacing:-.045em; line-height:.96 }
-      .lede { max-width:34ch; margin:14px 0 0; font-size:.96rem; line-height:1.5 }
-      .stamp { margin-top:12px }
+      header { padding:27px 0 30px; border-bottom:0; background:radial-gradient(circle at 105% -8%,rgba(84,117,255,.58),transparent 38%),radial-gradient(circle at 16% 104%,rgba(0,190,170,.2),transparent 43%),linear-gradient(135deg,#0a1430,#152c61 72%,#1d3d76) }
+      header::after { right:-124px; top:-125px; width:315px; border-color:rgba(174,197,255,.24); box-shadow:0 0 0 34px rgba(255,255,255,.07),0 0 0 68px rgba(255,255,255,.035) }
+      .hero-index { display:block; margin:0 0 19px; color:#94b4ff; font-size:.62rem; font-weight:850; letter-spacing:.15em; text-transform:uppercase }
+      header .eyebrow { color:#7fb0ff }
+      h1 { max-width:340px; color:#fff; font-size:clamp(2.15rem,10.8vw,2.7rem); letter-spacing:-.055em; line-height:.92 }
+      .lede { max-width:32ch; margin:16px 0 0; color:#d3e0ff; font-size:.95rem; line-height:1.53 }
+      .stamp { margin-top:16px; border-color:rgba(191,212,255,.28); background:rgba(255,255,255,.12); box-shadow:inset 0 1px rgba(255,255,255,.17); color:#e5edff; backdrop-filter:blur(16px) }
+      .stamp::before { background:#50e4c2; box-shadow:0 0 0 4px rgba(80,228,194,.12) }
       main { padding:20px 0 44px }
-      .metrics { grid-template-columns:repeat(2,1fr); gap:8px }
-      .metric { padding:12px 13px; min-height:76px }
-      .metric b { font-size:1.2rem }
-      .tools-in { gap:12px; padding:12px 0 13px }
+      .metrics { grid-template-columns:repeat(2,1fr); gap:8px; margin-top:24px }
+      .metric { min-height:82px; padding:13px; border-color:rgba(255,255,255,.16); border-radius:16px; background:rgba(255,255,255,.11); box-shadow:inset 0 1px rgba(255,255,255,.14); backdrop-filter:blur(15px) }
+      .metric:nth-child(n+3) { display:none }
+      .metric b { color:#fff; font-size:1.28rem }
+      .metric span { color:#cbd9fa; font-size:.7rem; line-height:1.25 }
+      .tools { position:relative; z-index:2; margin-top:-13px; border:0; border-radius:22px 22px 0 0; background:rgba(246,249,255,.96); box-shadow:0 -1px rgba(255,255,255,.5),0 14px 32px rgba(9,20,47,.14) }
+      .tools-in { gap:12px; padding:15px 0 14px }
+      .filter-intro { display:flex; align-items:center; justify-content:space-between; color:#273860; font-size:.72rem; font-weight:850; letter-spacing:.08em; text-transform:uppercase }
+      .filter-intro::after { content:"Swipe filters →"; color:#637495; font-size:.62rem; font-weight:750; letter-spacing:.04em; text-transform:none }
       .search-row { display:grid; grid-template-columns:1fr 1fr; gap:8px }
       .search { flex-basis:100% }
       .search-row > select { display:none }
@@ -250,6 +260,7 @@
   <div class="topline"></div>
   <header>
     <div class="wrap">
+    <p class="hero-index">New York · Field guide 01</p>
     <div class="eyebrow">NYC Signal</div>
       <h1>Finance rooms worth entering.</h1>
       <p class="lede">A researched map of New York’s highest-signal fintech, markets, digital-asset, venture, and adjacent AI gatherings. Built for choosing the room, not browsing a calendar.</p>
@@ -264,6 +275,7 @@
   </header>
   <section class="tools" aria-label="Room filters">
     <div class="wrap tools-in">
+      <div class="filter-intro">Refine the room map</div>
       <div class="search-row">
         <label for="search" class="filter-label">Search</label>
         <input class="search" id="search" type="search" placeholder="Search rooms, organizations, people, or themes…">
